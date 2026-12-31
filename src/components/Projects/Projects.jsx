@@ -7,6 +7,7 @@ import {
   SkeletonImage,
   LiquidHeart,
   ToggleSquash,
+  CopyButton,
   AmbientShapes,
   SectionIndicator
 } from '../UI/MotionPrimitives';
@@ -28,7 +29,14 @@ const VIEW_OPTIONS = [
   { value: 'grid', label: 'Grid', icon: 'fas fa-th-large' }
 ];
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80';
+const CASE_STUDY_TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'features', label: 'Features' },
+  { id: 'technology', label: 'Technology' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'code', label: 'Code Highlights' }
+];
+
 const CAROUSEL_GAP_PX = 24;
 
 function getPerView() {
@@ -38,7 +46,7 @@ function getPerView() {
   return 3;
 }
 
-const Projects = () => {
+const Projects = ({ externalProject, onClearExternalProject }) => {
   const [filter, setFilter] = useState('all');
   const [viewMode, setViewMode] = useState('showcase');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -48,32 +56,37 @@ const Projects = () => {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Origin-Aware Modal State + Page Slide direction
+  // Origin-Aware Case-Study Explorer Modal
   const [selectedProject, setSelectedProject] = useState(null);
+  const [studyTab, setStudyTab] = useState('overview');
   const [modalOrigin, setModalOrigin] = useState({ x: '50%', y: '50%' });
   const [slideDir, setSlideDir] = useState('');
   const [modalAnimKey, setModalAnimKey] = useState(0);
   const modalTriggerRef = useRef(null);
   const modalCloseRef = useRef(null);
 
-  // Genuine GitHub Repo Metadata (Skeleton Handoff #12)
+  // Genuine GitHub API metadata (Skeleton Handoff #12)
   const [ghState, setGhState] = useState({ status: 'idle', data: null });
 
   const [sectionRef, isVisible] = useInView({ threshold: 0.08 });
   const viewportRef = useRef(null);
   const searchInputRef = useRef(null);
-  const dragRef = useRef({
-    active: false,
-    pointerId: null,
-    startX: 0,
-    deltaX: 0,
-    moved: false
-  });
+  const dragRef = useRef({ active: false, pointerId: null, startX: 0, deltaX: 0, moved: false });
   const suppressClickRef = useRef(false);
 
   const { containerRef: tabsRef, registerItem: registerTab, indicator: tabIndicator } = useSlidingIndicator(filter, [viewMode]);
 
-  // Track responsive slides-per-view (3 desktop / 2 tablet / 1 mobile)
+  // Open Case Study when triggered from Command Palette or Living Code Blueprint
+  useEffect(() => {
+    if (!externalProject) return;
+    setModalOrigin({ x: '50%', y: '40%' });
+    setSlideDir('');
+    setStudyTab('overview');
+    setModalAnimKey((k) => k + 1);
+    setSelectedProject(externalProject);
+    if (onClearExternalProject) onClearExternalProject();
+  }, [externalProject, onClearExternalProject]);
+
   useEffect(() => {
     const onResize = () => setPerView(getPerView());
     window.addEventListener('resize', onResize, { passive: true });
@@ -100,7 +113,6 @@ const Projects = () => {
 
   const maxIndex = Math.max(0, filteredProjects.length - perView);
 
-  // Clamp carousel index when filter/search/viewport changes
   useEffect(() => {
     setActiveIndex((prev) => Math.min(prev, maxIndex));
   }, [maxIndex]);
@@ -163,7 +175,7 @@ const Projects = () => {
     }
   };
 
-  // Unified Pointer Drag / Touch Swipe handling
+  // Unified Pointer Drag / Touch Swipe
   const onPointerDown = (e) => {
     if (viewMode !== 'showcase' || maxIndex === 0) return;
     if (e.target.closest('button, a, input')) return;
@@ -178,7 +190,7 @@ const Projects = () => {
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
-      // Ignore synthetic events without capture support
+      // Ignore synthetic events
     }
   };
 
@@ -186,15 +198,10 @@ const Projects = () => {
     if (!dragRef.current.active || dragRef.current.pointerId !== e.pointerId) return;
     const rawDelta = e.clientX - dragRef.current.startX;
     dragRef.current.deltaX = rawDelta;
-    if (Math.abs(rawDelta) > 8) {
-      dragRef.current.moved = true;
-    }
-
-    // Gentle rubber-band resistance at carousel boundaries
+    if (Math.abs(rawDelta) > 8) dragRef.current.moved = true;
     const atStart = activeIndex === 0 && rawDelta > 0;
     const atEnd = activeIndex === maxIndex && rawDelta < 0;
-    const damped = atStart || atEnd ? rawDelta * 0.28 : rawDelta;
-    setDragOffset(damped);
+    setDragOffset(atStart || atEnd ? rawDelta * 0.28 : rawDelta);
   };
 
   const finishDrag = (e) => {
@@ -208,16 +215,12 @@ const Projects = () => {
       try {
         e.currentTarget.releasePointerCapture(pointerId);
       } catch {
-        // Ignore if already released
+        // Ignore if released
       }
     }
 
-    const threshold = 58;
-    if (deltaX <= -threshold && activeIndex < maxIndex) {
-      goToIndex(activeIndex + 1);
-    } else if (deltaX >= threshold && activeIndex > 0) {
-      goToIndex(activeIndex - 1);
-    }
+    if (deltaX <= -58 && activeIndex < maxIndex) goToIndex(activeIndex + 1);
+    else if (deltaX >= 58 && activeIndex > 0) goToIndex(activeIndex - 1);
     setDragOffset(0);
 
     if (moved) {
@@ -235,6 +238,7 @@ const Projects = () => {
       setModalOrigin(captureTriggerOrigin(e));
     }
     setSlideDir('');
+    setStudyTab('overview');
     setModalAnimKey((k) => k + 1);
     setSelectedProject(project);
   };
@@ -254,33 +258,26 @@ const Projects = () => {
       if (currentIdx === -1) return;
       const nextIdx = (currentIdx + direction + filteredProjects.length) % filteredProjects.length;
       setSlideDir(direction > 0 ? 'next' : 'prev');
+      setStudyTab('overview');
       setModalAnimKey((k) => k + 1);
       setSelectedProject(filteredProjects[nextIdx]);
     },
     [selectedProject, filteredProjects]
   );
 
-  // Keyboard shortcuts + scroll lock inside Project Details Modal
   useEffect(() => {
     if (!selectedProject) return undefined;
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        closeModal();
-      } else if (e.key === 'ArrowRight') {
-        stepModalProject(1);
-      } else if (e.key === 'ArrowLeft') {
-        stepModalProject(-1);
-      }
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight' && !e.target.closest('[role="tablist"]')) stepModalProject(1);
+      else if (e.key === 'ArrowLeft' && !e.target.closest('[role="tablist"]')) stepModalProject(-1);
     };
 
     document.addEventListener('keydown', onKeyDown);
-    if (modalCloseRef.current) {
-      modalCloseRef.current.focus();
-    }
+    if (modalCloseRef.current) modalCloseRef.current.focus();
 
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -288,7 +285,7 @@ const Projects = () => {
     };
   }, [selectedProject, closeModal, stepModalProject]);
 
-  // Genuine GitHub API lookup for live repo metadata inside modal (Skeleton Handoff #12)
+  // Genuine GitHub API lookup for live repo metadata (#12 Skeleton Handoff)
   useEffect(() => {
     if (!selectedProject?.repoSlug) {
       setGhState({ status: 'idle', data: null });
@@ -313,7 +310,9 @@ const Projects = () => {
             data: {
               stars: typeof json.stargazers_count === 'number' ? json.stargazers_count : null,
               language: json.language || null,
-              updatedAt: json.pushed_at ? new Date(json.pushed_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : null
+              updatedAt: json.pushed_at
+                ? new Date(json.pushed_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+                : null
             }
           });
         }
@@ -334,30 +333,35 @@ const Projects = () => {
 
   const renderProjectCard = (project, idx, inCarousel = false) => {
     const inView = !inCarousel || (idx >= activeIndex && idx < activeIndex + perView);
+    const catalogIndex = PROJECTS_DATA.findIndex((p) => p.id === project.id);
+    const displayNum = String(catalogIndex >= 0 ? catalogIndex + 1 : idx + 1).padStart(2, '0');
+    const isFeaturedGrid = !inCarousel && idx === 0 && filteredProjects.length >= 3;
+
     return (
       <div
         key={`${filter}-${project.id}`}
-        className={`${inCarousel ? `fx-carousel-slide ${inView ? 'is-in-view' : ''}` : ''} fx-card-enter`}
+        className={`${inCarousel ? `fx-carousel-slide ${inView ? 'is-in-view' : ''}` : `fx-grid-item ${isFeaturedGrid ? 'is-featured' : ''}`} fx-card-enter`}
         style={{ '--card-idx': idx % 6 }}
       >
         <SpotlightCard
           as="article"
           className="project-card"
-          accentColor={project.accent}
-          maxTilt={4.5}
-          velocityBoost={1.2}
+          maxTilt={4.2}
+          velocityBoost={1.1}
         >
           <div className="project-card-accent-bar" aria-hidden="true" />
           <div className="project-thumb">
-            {/* #10 Curtain + #12 Skeleton Handoff */}
+            {/* #10 Curtain + #12 Skeleton Handoff using crisp local dark atelier SVGs */}
             <SkeletonImage
               src={project.image}
-              fallbackSrc={FALLBACK_IMAGE}
               alt={project.title}
               curtain
               revealed={isVisible}
             />
             <div className="project-thumb-overlay" aria-hidden="true" />
+
+            {/* Large editorial exhibition number */}
+            <span className="project-card-num" aria-hidden="true">{displayNum}</span>
 
             {project.id === 'crm-system' && (
               <span className="project-live-pill">
@@ -366,7 +370,6 @@ const Projects = () => {
               </span>
             )}
 
-            {/* Animated project monogram badge (preserves original title/branding) */}
             {project.monogram && (
               <span className="project-logo-badge" aria-hidden="true">
                 {project.monogram}
@@ -377,7 +380,7 @@ const Projects = () => {
               type="button"
               className="project-arrow-btn"
               onClick={(e) => openModal(project, e)}
-              aria-label={`View details for ${project.title}`}
+              aria-label={`Open case study for ${project.title}`}
             >
               ↗
             </button>
@@ -407,9 +410,8 @@ const Projects = () => {
                 onClick={(e) => openModal(project, e)}
                 style={{ flex: 1 }}
               >
-                Details
+                Case Study
               </button>
-              {/* #20 Liquid Heart */}
               <LiquidHeart
                 storageKey={`puja_liked_${project.id}`}
                 label={`Appreciate ${project.title}`}
@@ -431,26 +433,25 @@ const Projects = () => {
         <div className="container">
           <div className={`project-header-flex reveal ${isVisible ? 'active is-visible' : ''}`}>
             <div>
-              <SectionIndicator index="01" label="Selected Work ✦" />
-              {/* #2 Shrinking Headline */}
+              <SectionIndicator index="01" label="Selected Exhibition ✦" />
               <ShrinkingHeadline as="h2" className="section-title">
                 FEATURED <span className="font-serif">PROJECTS</span>
               </ShrinkingHeadline>
             </div>
             <MagneticButton
               as="a"
-              href="#contact"
+              href="#blueprint"
               className="btn btn-outline-dark btn-sm"
               strength={0.2}
               maxOffset={6}
             >
-              <span>VIEW ALL WORK</span>
+              <span>Explore Blueprint</span>
               <span className="fx-btn-arrow" aria-hidden="true">→</span>
             </MagneticButton>
           </div>
 
           <div className={`project-controls-bar reveal ${isVisible ? 'active is-visible' : ''}`}>
-            {/* #13 Tab Pill Glide category filters */}
+            {/* #13 Tab Pill Glide */}
             <div
               className="fx-filter-tabs"
               role="tablist"
@@ -496,7 +497,10 @@ const Projects = () => {
                 </button>
                 <input
                   ref={searchInputRef}
+                  id="project-search"
+                  name="project-search"
                   type="search"
+                  autoComplete="off"
                   className="fx-search-input"
                   value={searchQuery}
                   placeholder="Search stack or title..."
@@ -523,7 +527,7 @@ const Projects = () => {
                 )}
               </div>
 
-              {/* #14 Toggle Squash — Showcase Carousel vs Grid */}
+              {/* #14 Toggle Squash */}
               <ToggleSquash
                 options={VIEW_OPTIONS}
                 value={viewMode}
@@ -561,7 +565,7 @@ const Projects = () => {
                 tabIndex={0}
                 role="region"
                 aria-roledescription="carousel"
-                aria-label="Featured projects showcase"
+                aria-label="Featured projects exhibition"
                 onKeyDown={handleCarouselKeyDown}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
@@ -570,16 +574,12 @@ const Projects = () => {
               >
                 <div
                   className={`fx-carousel-track ${isDragging ? 'is-dragging' : ''} ${perView >= 3 && filteredProjects.length >= 3 ? 'has-stretch' : ''}`}
-                  style={{
-                    '--carousel-gap': `${CAROUSEL_GAP_PX}px`,
-                    transform: trackTransform
-                  }}
+                  style={{ '--carousel-gap': `${CAROUSEL_GAP_PX}px`, transform: trackTransform }}
                 >
                   {filteredProjects.map((project, idx) => renderProjectCard(project, idx, true))}
                 </div>
               </div>
 
-              {/* Visible carousel navigation controls */}
               <div className="fx-carousel-controls">
                 <div className="fx-carousel-meta">
                   <span className="fx-carousel-count" aria-live="polite">
@@ -641,7 +641,7 @@ const Projects = () => {
         </div>
       </section>
 
-      {/* #15 Origin-Aware Project Details Modal + #9 Page Slide + #12 Skeleton Handoff */}
+      {/* #15 Origin-Aware 5-Tab Interactive Case-Study Explorer Modal */}
       <div
         className={`fx-modal-backdrop ${selectedProject ? 'is-open' : ''}`}
         id="project-modal"
@@ -653,11 +653,7 @@ const Projects = () => {
       >
         <div
           className="fx-modal-panel is-wide"
-          style={{
-            '--modal-ox': modalOrigin.x,
-            '--modal-oy': modalOrigin.y,
-            '--card-accent': selectedProject?.accent || 'var(--bg-dark-accent)'
-          }}
+          style={{ '--modal-ox': modalOrigin.x, '--modal-oy': modalOrigin.y }}
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -665,7 +661,7 @@ const Projects = () => {
             type="button"
             className="fx-modal-close"
             onClick={closeModal}
-            aria-label="Close project details"
+            aria-label="Close case study"
           >
             <i className="fas fa-times" aria-hidden="true"></i>
           </button>
@@ -675,7 +671,7 @@ const Projects = () => {
               key={`${selectedProject.id}-${modalAnimKey}`}
               className={`fx-modal-slide-body ${slideDir === 'next' ? 'is-slide-next' : slideDir === 'prev' ? 'is-slide-prev' : ''}`}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.6rem', paddingRight: '3rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', paddingRight: '3rem' }}>
                 {selectedProject.monogram && (
                   <span
                     style={{
@@ -684,8 +680,8 @@ const Projects = () => {
                       justifyContent: 'center',
                       padding: '0.28rem 0.65rem',
                       borderRadius: '8px',
-                      background: selectedProject.accent || 'var(--bg-dark-accent)',
-                      color: 'var(--text-light)',
+                      background: 'var(--atelier-cloud)',
+                      color: 'var(--atelier-black)',
                       fontFamily: 'var(--font-code)',
                       fontSize: '0.72rem',
                       fontWeight: 700,
@@ -695,13 +691,13 @@ const Projects = () => {
                     {selectedProject.monogram}
                   </span>
                 )}
-                <h3 id="project-modal-title" className="modal-title" style={{ marginBottom: 0 }}>
+                <h3 id="project-modal-title" className="modal-title" style={{ marginBottom: 0, fontSize: '1.9rem' }}>
                   {selectedProject.title}
                 </h3>
               </div>
 
               {/* #12 Skeleton Handoff for real GitHub metadata */}
-              <div className="fx-gh-meta-row" aria-live="polite">
+              <div className="fx-gh-meta-row" aria-live="polite" style={{ marginBottom: '1rem' }}>
                 {ghState.status === 'loading' && (
                   <>
                     <span className="fx-gh-skeleton-pill" aria-hidden="true" />
@@ -733,40 +729,140 @@ const Projects = () => {
                 )}
               </div>
 
-              <div className="modal-image" style={{ padding: 0, overflow: 'hidden' }}>
-                <SkeletonImage
-                  src={selectedProject.image}
-                  fallbackSrc={FALLBACK_IMAGE}
-                  alt={selectedProject.title}
-                  eager
-                />
+              {/* 5-Tab Case-Study Explorer Navigation */}
+              <div className="cs-tabs" role="tablist" aria-label="Case study sections">
+                {CASE_STUDY_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={studyTab === tab.id}
+                    className={`cs-tab-btn ${studyTab === tab.id ? 'is-active' : ''}`}
+                    onClick={() => setStudyTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
               </div>
 
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginBottom: '1.5rem' }}>
-                {selectedProject.description}
-              </p>
-
-              <div style={{ marginBottom: '1.5rem' }}>
-                <h4 style={{ color: 'var(--bg-dark-accent)', marginBottom: '0.8rem', fontFamily: 'var(--font-serif)', fontSize: '1.4rem' }}>
-                  Key Features &amp; Architecture:
-                </h4>
-                <ul style={{ paddingLeft: '1.2rem', color: 'var(--text-muted)' }}>
-                  {selectedProject.features.map((feature, idx) => (
-                    <li key={idx} style={{ marginBottom: '0.35rem' }}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div style={{ marginBottom: '1.5rem' }}>
-                <h4 style={{ color: 'var(--bg-dark-accent)', marginBottom: '0.6rem', fontFamily: 'var(--font-serif)', fontSize: '1.4rem' }}>
-                  Technologies Used:
-                </h4>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  {selectedProject.tech.map((t) => (
-                    <span key={t} className="tech-tag">{t}</span>
-                  ))}
+              {/* Tab Content Panels */}
+              {studyTab === 'overview' && (
+                <div className="cs-panel" role="tabpanel">
+                  <div className="modal-image" style={{ padding: 0, overflow: 'hidden', height: '240px', marginBottom: '1.25rem' }}>
+                    <SkeletonImage src={selectedProject.image} alt={selectedProject.title} eager />
+                  </div>
+                  <p style={{ color: 'var(--atelier-cloud)', fontSize: '1rem', marginBottom: '1.25rem' }}>
+                    {selectedProject.description}
+                  </p>
+                  {selectedProject.caseStudy && (
+                    <div className="cs-grid-two">
+                      <div className="cs-card">
+                        <span className="cs-card-label">Problem</span>
+                        <p style={{ margin: 0, color: 'var(--atelier-bidwell)', fontSize: '0.92rem' }}>
+                          {selectedProject.caseStudy.problem}
+                        </p>
+                      </div>
+                      <div className="cs-card">
+                        <span className="cs-card-label">My Contribution</span>
+                        <p style={{ margin: 0, color: 'var(--atelier-bidwell)', fontSize: '0.92rem' }}>
+                          {selectedProject.caseStudy.contribution}
+                        </p>
+                      </div>
+                      <div className="cs-card">
+                        <span className="cs-card-label">Implementation Decisions</span>
+                        <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--atelier-bidwell)', fontSize: '0.88rem' }}>
+                          {selectedProject.caseStudy.decisions.map((d, i) => (
+                            <li key={i} style={{ marginBottom: '0.3rem' }}>{d}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="cs-card">
+                        <span className="cs-card-label">Technical Challenges</span>
+                        <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--atelier-bidwell)', fontSize: '0.88rem' }}>
+                          {selectedProject.caseStudy.challenges.map((c, i) => (
+                            <li key={i} style={{ marginBottom: '0.3rem' }}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
+              )}
+
+              {studyTab === 'features' && (
+                <div className="cs-panel" role="tabpanel">
+                  <div className="cs-card">
+                    <span className="cs-card-label">Implemented Functionality</span>
+                    <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.25rem', color: 'var(--atelier-cloud)', fontSize: '0.96rem', lineHeight: 1.85 }}>
+                      {selectedProject.features.map((feature, idx) => (
+                        <li key={idx} style={{ marginBottom: '0.45rem' }}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {studyTab === 'technology' && (
+                <div className="cs-panel" role="tabpanel">
+                  <div className="cs-card">
+                    <span className="cs-card-label">Verified Technology Stack</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.75rem' }}>
+                      {selectedProject.tech.map((t) => (
+                        <span key={t} className="tech-tag" style={{ fontSize: '0.82rem', padding: '0.45rem 1rem' }}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <p style={{ marginTop: '1.25rem', marginBottom: 0, color: 'var(--atelier-bidwell)', fontSize: '0.9rem' }}>
+                      Repository source:{' '}
+                      <a
+                        href={selectedProject.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fx-drawn-link"
+                        style={{ color: 'var(--atelier-cloud)', fontFamily: 'var(--font-code)', fontSize: '0.82rem' }}
+                      >
+                        {selectedProject.repoSlug}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {studyTab === 'architecture' && selectedProject.caseStudy?.architecture && (
+                <div className="cs-panel" role="tabpanel">
+                  <p style={{ color: 'var(--atelier-bidwell)', marginBottom: '1rem', fontSize: '0.95rem' }}>
+                    {selectedProject.caseStudy.architecture.summary}
+                  </p>
+                  <div className="cs-arch-stack">
+                    {selectedProject.caseStudy.architecture.layers.map((layer, idx) => (
+                      <div key={layer.label} className="cs-arch-layer">
+                        <strong>0{idx + 1} · {layer.label}</strong>
+                        <span>{layer.detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {studyTab === 'code' && selectedProject.caseStudy?.codeHighlight && (
+                <div className="cs-panel" role="tabpanel">
+                  <p style={{ color: 'var(--atelier-shady)', fontSize: '0.84rem', marginBottom: '0.85rem', fontFamily: 'var(--font-code)' }}>
+                    {selectedProject.caseStudy.codeHighlight.note}
+                  </p>
+                  <div className="cs-code-box">
+                    <div className="cs-code-header">
+                      <span>{selectedProject.caseStudy.codeHighlight.title} ({selectedProject.caseStudy.codeHighlight.language})</span>
+                      <CopyButton
+                        text={selectedProject.caseStudy.codeHighlight.snippet}
+                        label="Copy"
+                        copiedLabel="Copied"
+                      />
+                    </div>
+                    <pre className="cs-code-pre"><code>{selectedProject.caseStudy.codeHighlight.snippet}</code></pre>
+                  </div>
+                </div>
+              )}
 
               <div className="fx-modal-nav-row">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -792,7 +888,7 @@ const Projects = () => {
                       type="button"
                       className="fx-nav-circle-btn"
                       onClick={() => stepModalProject(-1)}
-                      aria-label="Previous project"
+                      aria-label="Previous project case study"
                     >
                       <i className="fas fa-arrow-left" aria-hidden="true" />
                     </button>
@@ -800,7 +896,7 @@ const Projects = () => {
                       type="button"
                       className="fx-nav-circle-btn"
                       onClick={() => stepModalProject(1)}
-                      aria-label="Next project"
+                      aria-label="Next project case study"
                     >
                       <i className="fas fa-arrow-right" aria-hidden="true" />
                     </button>

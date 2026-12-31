@@ -4,24 +4,50 @@ import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import StatsStrip from './components/About/StatsStrip';
 import Projects from './components/Projects/Projects';
+import LivingBlueprint from './components/Blueprint/LivingBlueprint';
 import About from './components/About/About';
 import Process from './components/About/Process';
 import Experience from './components/Experience/Experience';
 import Services from './components/Services/Services';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import CommandPalette from './components/UI/CommandPalette';
 import { MagneticButton, LiquidHeart } from './components/UI/MotionPrimitives';
-import { useInView } from './hooks/useMotion';
+import { useInView, useLocalStorageState } from './hooks/useMotion';
 
 function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [sweepKey, setSweepKey] = useState(0);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [externalProject, setExternalProject] = useState(null);
+  const [toastMsg, setToastMsg] = useState('');
+  const [reducedPref, setReducedPref] = useLocalStorageState('puja_motion_reduced', false);
   const [testimonialRef, testimonialVisible] = useInView({ threshold: 0.2 });
   const sweepTimerRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (reducedPref) {
+      document.documentElement.dataset.motion = 'reduced';
+    } else {
+      delete document.documentElement.dataset.motion;
+    }
+  }, [reducedPref]);
+
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
-
     const handleScroll = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
@@ -42,10 +68,16 @@ function App() {
   useEffect(() => {
     return () => {
       if (sweepTimerRef.current) window.clearTimeout(sweepTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
 
-  // Subtle Page Slide (#9) sweep cue on navbar section jumps
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(''), 2600);
+  }, []);
+
   const triggerPageSlide = useCallback(() => {
     if (document.documentElement.dataset.motion === 'reduced') return;
     setSweepKey((k) => k + 1);
@@ -53,9 +85,34 @@ function App() {
     sweepTimerRef.current = window.setTimeout(() => setSweepKey(0), 680);
   }, []);
 
+  const navigateToSection = useCallback((sectionId) => {
+    triggerPageSlide();
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
+    }
+  }, [triggerPageSlide, reducedPref]);
+
+  const openProjectCaseStudy = useCallback((project) => {
+    const el = document.getElementById('projects');
+    if (el) {
+      el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
+    }
+    setExternalProject(project);
+  }, [reducedPref]);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText('lakumpuja@gmail.com');
+      showToast('Copied lakumpuja@gmail.com');
+    } catch {
+      showToast('Email: lakumpuja@gmail.com');
+    }
+  }, [showToast]);
+
   const scrollToTop = () => {
     triggerPageSlide();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reducedPref ? 'auto' : 'smooth' });
   };
 
   return (
@@ -69,14 +126,24 @@ function App() {
         />
       )}
 
-      <Navbar onNavigate={triggerPageSlide} />
+      <Navbar
+        onNavigate={triggerPageSlide}
+        onOpenCommandPalette={() => setCmdOpen(true)}
+        reducedPref={reducedPref}
+        onToggleMotion={() => setReducedPref((prev) => !prev)}
+      />
 
       <main>
         <Hero onNavigate={triggerPageSlide} />
 
         <StatsStrip />
 
-        <Projects />
+        <Projects
+          externalProject={externalProject}
+          onClearExternalProject={() => setExternalProject(null)}
+        />
+
+        <LivingBlueprint onOpenProject={openProjectCaseStudy} />
 
         <About />
 
@@ -94,7 +161,7 @@ function App() {
               Lakum Puja is an exceptional developer who truly understands software architecture and clean code. The CRM and Laravel systems delivered exceeded all expectations in speed, reliability, and security.
             </p>
             <div className="quote-author" style={{ marginBottom: '1.8rem' }}>
-              — PROJECT SUPERVISOR & TECH LEAD
+              — PROJECT SUPERVISOR &amp; TECH LEAD
             </div>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <LiquidHeart
@@ -110,6 +177,32 @@ function App() {
       </main>
 
       <Footer />
+
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onNavigate={navigateToSection}
+        onOpenProject={openProjectCaseStudy}
+        onCopyEmail={handleCopyEmail}
+        onToggleMotion={() => setReducedPref((prev) => !prev)}
+        reducedMotion={reducedPref}
+      />
+
+      {/* Lightweight toast confirmation for Command Palette copy */}
+      <div
+        className={`toast ${toastMsg ? 'show' : ''}`}
+        role="status"
+        aria-live="polite"
+        style={{
+          background: 'var(--atelier-cloud)',
+          color: 'var(--atelier-black)',
+          border: '1px solid var(--atelier-bidwell)',
+          zIndex: 100002
+        }}
+      >
+        <i className="fas fa-check-circle" aria-hidden="true" />
+        <span className="toast-text">{toastMsg}</span>
+      </div>
 
       {/* Back to Top Button with Magnetic Pull */}
       <div

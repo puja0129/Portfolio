@@ -52,7 +52,7 @@ const Services = () => {
     <section className="services" id="services" ref={servicesRef}>
       <div className="container">
         <div className={`text-center reveal ${isVisible ? 'active is-visible' : ''}`}>
-          <SectionIndicator index="05" label="What I Do" />
+          <SectionIndicator index="06" label="What I Do" />
           <ShrinkingHeadline as="h2" className="section-title">
             MY <span className="font-serif">SERVICES</span>
           </ShrinkingHeadline>

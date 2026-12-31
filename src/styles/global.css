@@ -9,27 +9,35 @@
    1. Design Tokens & Color Palette
    -------------------------------------------------------------------------- */
 :root {
-  /* Warm Earthy Color Palette */
-  --bg-primary: #f6f3ed;         /* Warm Cream / Off-White background */
-  --bg-secondary: #efe7dc;       /* Slightly deeper beige for alternate sections */
-  --bg-card: #eae1d2;            /* Soft warm sand for cards */
-  --bg-card-hover: #e3d8c6;      /* Slightly darker sand on hover */
-  --bg-dark-accent: #3e4738;     /* Deep Sage / Earth Olive Green for dark blocks */
-  --bg-dark-card: #2f362a;       /* Dark green card background */
-  --bg-white: #ffffff;
-  
-  /* Text Colors */
-  --text-main: #1c2419;          /* Deep forest charcoal for primary text */
-  --text-muted: #5a6353;         /* Muted sage olive for body text */
-  --text-light: #f4efe6;         /* Light cream text on dark olive backgrounds */
-  --text-light-muted: #bcbaa6;   /* Muted light text */
+  /* THE DIGITAL ATELIER — Monochromatic Palette */
+  --atelier-black: #0F1618;      /* Black Is Back */
+  --atelier-orchid: #2B3739;     /* Dracula Orchid */
+  --atelier-urban: #4C5856;      /* Urbanite */
+  --atelier-heritage: #69746D;   /* Heritage Park */
+  --atelier-shady: #839391;      /* Shady Grey */
+  --atelier-bidwell: #ABB9B6;    /* Bidwell Blue */
+  --atelier-cloud: #D3DEDA;      /* Thin Cloud */
 
-  /* Brand & Accent Colors */
-  --accent-olive: #4a5340;
-  --accent-gold: #9e8a6d;
-  --accent-terracotta: #c47c5d;
-  --border-subtle: rgba(74, 83, 64, 0.15);
-  --border-dark-subtle: rgba(255, 255, 255, 0.15);
+  --bg-primary: #0F1618;
+  --bg-secondary: #2B3739;
+  --bg-card: #2B3739;
+  --bg-card-hover: #4C5856;
+  --bg-dark-accent: #2B3739;
+  --bg-dark-card: #0F1618;
+  --bg-white: #D3DEDA;
+
+  /* Text Colors */
+  --text-main: #D3DEDA;
+  --text-muted: #ABB9B6;
+  --text-light: #D3DEDA;
+  --text-light-muted: #ABB9B6;
+
+  /* Brand & Accent Colors (strictly monochromatic grey-green) */
+  --accent-olive: #ABB9B6;
+  --accent-gold: #839391;
+  --accent-terracotta: #ABB9B6;
+  --border-subtle: rgba(171, 185, 182, 0.16);
+  --border-dark-subtle: rgba(211, 222, 218, 0.18);
 
   /* Typography Stacks */
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;

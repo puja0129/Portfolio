@@ -5,14 +5,18 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="container footer-flex">
-        <div>
-          <strong>LAKUM PUJA</strong> — Full Stack PHP &amp; Laravel Developer
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <span className="logo-symbol" style={{ width: '28px', height: '28px', fontSize: '0.72rem' }}>PL</span>
+          <span>
+            <strong style={{ color: 'var(--atelier-cloud)' }}>LAKUM PUJA</strong> — The Digital Atelier
+          </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-          <a href="#projects" className="fx-drawn-link" style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Work</a>
-          <a href="#about" className="fx-drawn-link" style={{ color: 'var(--text-muted)', fontWeight: 600 }}>About</a>
-          <a href="#services" className="fx-drawn-link" style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Services</a>
-          <a href="#contact" className="fx-drawn-link" style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Contact</a>
+          <a href="#projects" className="fx-drawn-link" style={{ color: 'var(--atelier-bidwell)', fontWeight: 600 }}>Work</a>
+          <a href="#blueprint" className="fx-drawn-link" style={{ color: 'var(--atelier-bidwell)', fontWeight: 600 }}>Blueprint</a>
+          <a href="#about" className="fx-drawn-link" style={{ color: 'var(--atelier-bidwell)', fontWeight: 600 }}>About</a>
+          <a href="#experience" className="fx-drawn-link" style={{ color: 'var(--atelier-bidwell)', fontWeight: 600 }}>Journey</a>
+          <a href="#contact" className="fx-drawn-link" style={{ color: 'var(--atelier-bidwell)', fontWeight: 600 }}>Contact</a>
         </div>
         <div>
           &copy; 2026 Lakum Puja. All Rights Reserved.

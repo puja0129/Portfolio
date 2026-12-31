@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Tours and Travel portal route map">
+  <rect width="800" height="500" fill="#0F1618"/>
+  <circle cx="670" cy="110" r="170" fill="#2B3739" opacity="0.5"/>
+  <rect x="44" y="42" width="712" height="416" rx="16" fill="#162022" stroke="#4C5856" stroke-width="1.5"/>
+  <rect x="74" y="72" width="420" height="356" rx="14" fill="#1D2729" stroke="#4C5856" stroke-opacity="0.5"/>
+  <path d="M74,260 Q180,200 290,260 T494,230" fill="none" stroke="#4C5856" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M74,310 Q200,265 310,330 T494,295" fill="none" stroke="#4C5856" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M132,336 C195,210 265,300 326,182 C360,126 408,150 434,132" fill="none" stroke="#ABB9B6" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <circle cx="132" cy="336" r="11" fill="#D3DEDA"/>
+  <circle cx="132" cy="336" r="4" fill="#0F1618"/>
+  <circle cx="236" cy="252" r="8" fill="#839391"/>
+  <circle cx="326" cy="182" r="8" fill="#839391"/>
+  <circle cx="434" cy="132" r="11" fill="#ABB9B6"/>
+  <circle cx="434" cy="132" r="4" fill="#0F1618"/>
+  <rect x="98" y="362" width="218" height="42" rx="10" fill="#0F1618" stroke="#69746D" stroke-opacity="0.5"/>
+  <text x="116" y="388" font-family="Fira Code, monospace" font-size="10.5" fill="#D3DEDA">ITINERARY BUILDER · ES6</text>
+  <text x="518" y="96" font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-weight="600" fill="#D3DEDA">Destinations</text>
+  <rect x="518" y="114" width="208" height="96" rx="12" fill="#4C5856"/>
+  <rect x="536" y="136" width="110" height="8" rx="4" fill="#D3DEDA"/>
+  <rect x="536" y="154" width="152" height="5" rx="2.5" fill="#ABB9B6"/>
+  <text x="536" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#D3DEDA">PACKAGE · REVIEW</text>
+  <rect x="518" y="226" width="208" height="92" rx="12" fill="#2B3739" stroke="#4C5856"/>
+  <rect x="536" y="246" width="96" height="8" rx="4" fill="#D3DEDA"/>
+  <rect x="536" y="264" width="144" height="5" rx="2.5" fill="#839391"/>
+  <rect x="536" y="284" width="76" height="16" rx="8" fill="#69746D" opacity="0.6"/>
+  <rect x="518" y="334" width="208" height="92" rx="12" fill="#2B3739" stroke="#4C5856"/>
+  <rect x="536" y="354" width="120" height="8" rx="4" fill="#ABB9B6"/>
+  <rect x="536" y="372" width="136" height="5" rx="2.5" fill="#69746D"/>
+  <rect x="536" y="392" width="94" height="16" rx="8" fill="#4C5856"/>
+</svg>

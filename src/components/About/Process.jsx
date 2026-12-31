@@ -55,7 +55,7 @@ const Process = () => {
 
       <div className="container">
         <div className={`text-center reveal ${isVisible ? 'active is-visible' : ''}`}>
-          <SectionIndicator index="03" label="Methodology" />
+          <SectionIndicator index="04" label="Methodology" />
           <ShrinkingHeadline as="h2" className="section-title">
             MY ENGINEERING <span className="font-serif">PROCESS</span>
           </ShrinkingHeadline>

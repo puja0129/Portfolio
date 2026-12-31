@@ -7,6 +7,7 @@ import {
   AmbientShapes,
   SectionIndicator
 } from '../UI/MotionPrimitives';
+import { PLMonogram } from '../UI/PLMonogram';
 import { useInView, useLocalStorageState } from '../../hooks/useMotion';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
@@ -25,7 +26,7 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [isShaking, setIsShaking] = useState(false);
   const shakeTimerRef = useRef(null);
-  const [submitState, setSubmitState] = useState('idle'); // idle | loading | ready | sent | error
+  const [submitState, setSubmitState] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [readyDraft, setReadyDraft] = useState(null);
   const [contactRef, isVisible] = useInView({ threshold: 0.12 });
@@ -55,9 +56,7 @@ const Contact = () => {
   const handleChange = (e) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
-    if (errors[id]) {
-      setErrors((prev) => ({ ...prev, [id]: '' }));
-    }
+    if (errors[id]) setErrors((prev) => ({ ...prev, [id]: '' }));
     if (submitState === 'error' || submitState === 'ready' || submitState === 'sent') {
       setSubmitState('idle');
       setStatusMessage('');
@@ -77,12 +76,10 @@ const Contact = () => {
 
     const newErrors = {};
     if (!formData.name.trim()) newErrors.name = 'Please enter your name';
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
       newErrors.email = 'Please enter a valid email address';
     }
-
     if (!formData.subject.trim()) newErrors.subject = 'Please enter a subject';
     if (!formData.message.trim()) newErrors.message = 'Please enter your message';
 
@@ -94,7 +91,6 @@ const Contact = () => {
       return;
     }
 
-    // Real backend POST when configured via VITE_CONTACT_ENDPOINT
     if (CONTACT_ENDPOINT) {
       setSubmitState('loading');
       setStatusMessage('');
@@ -118,7 +114,6 @@ const Contact = () => {
       return;
     }
 
-    // Static site fallback: honest async clipboard draft preparation + mailto launch
     const formatted = `To: lakumpuja@gmail.com\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
     setSubmitState('loading');
     try {
@@ -145,31 +140,38 @@ const Contact = () => {
         <div className={`contact-cta-card reveal ${isVisible ? 'active is-visible' : ''}`}>
           <div className="contact-grid">
             <div>
-              <SectionIndicator index="06" label="Let's Create" />
-              <ShrinkingHeadline
-                as="h2"
-                className="section-title"
-                style={{ fontSize: '3.5rem', lineHeight: 1 }}
-              >
-                SOMETHING <span className="font-serif">AMAZING</span>
+              <SectionIndicator index="07" label="Let's Create" />
+              <ShrinkingHeadline as="h2" className="section-title contact-oversized-title">
+                SOMETHING<br />
+                <span className="fx-drawn-accent font-serif">
+                  AMAZING
+                  <svg
+                    className="fx-drawn-underline-svg"
+                    viewBox="0 0 260 12"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path className="fx-drawn-underline-path" d="M2 8 Q130 2 258 7" />
+                  </svg>
+                </span>
               </ShrinkingHeadline>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', marginBottom: '2.5rem' }}>
+
+              <p style={{ color: 'var(--atelier-bidwell)', fontSize: '1.05rem', marginTop: '1.5rem', marginBottom: '2rem' }}>
                 Have a project in mind or looking for a skilled PHP/Laravel developer? I&apos;d love to hear about it.
               </p>
 
-              <div style={{ marginBottom: '1.75rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-olive)', display: 'block' }}>
+              <div style={{ marginBottom: '1.5rem' }}>
+                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--atelier-shady)', display: 'block' }}>
                   Email
                 </span>
                 <div className="fx-contact-meta-row">
                   <a
                     href="mailto:lakumpuja@gmail.com"
                     className="fx-drawn-link"
-                    style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}
+                    style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--atelier-cloud)' }}
                   >
                     lakumpuja@gmail.com
                   </a>
-                  {/* #4 Button to Tick */}
                   <CopyButton
                     text="lakumpuja@gmail.com"
                     label="Copy"
@@ -179,28 +181,35 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div style={{ marginBottom: '1.5rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-olive)', display: 'block' }}>
+              <div>
+                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--atelier-shady)', display: 'block' }}>
                   Location
                 </span>
-                <span style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                <span style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--atelier-cloud)' }}>
                   Gujarat, India
                 </span>
               </div>
+
+              <div className="contact-closing-signature">
+                <PLMonogram size={44} label="PL monogram" />
+                <div>
+                  <span className="contact-closing-name">Lakum Puja</span>
+                  <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', letterSpacing: '1.6px', color: 'var(--atelier-shady)', textTransform: 'uppercase' }}>
+                    Full Stack PHP &amp; Laravel
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Contact Form with #6 Soft Shake, #17 Button to Progress, #19 Hold to Confirm */}
             <div>
-              <form
-                id="contact-form"
-                noValidate
-                onSubmit={handleSubmit}
-              >
+              <form id="contact-form" noValidate onSubmit={handleSubmit}>
                 <div className={`form-group ${errors.name && isShaking ? 'fx-soft-shake' : ''}`}>
                   <label htmlFor="name" className="form-label">Your Name</label>
                   <input
                     type="text"
                     id="name"
+                    name="name"
+                    autoComplete="name"
                     className={`form-control ${errors.name ? 'is-invalid' : ''}`}
                     placeholder="Jane Doe"
                     value={formData.name}
@@ -221,6 +230,8 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
+                    name="email"
+                    autoComplete="email"
                     className={`form-control ${errors.email ? 'is-invalid' : ''}`}
                     placeholder="jane@example.com"
                     value={formData.email}
@@ -241,6 +252,8 @@ const Contact = () => {
                   <input
                     type="text"
                     id="subject"
+                    name="subject"
+                    autoComplete="off"
                     className={`form-control ${errors.subject ? 'is-invalid' : ''}`}
                     placeholder="Project Inquiry / Job Opportunity"
                     value={formData.subject}
@@ -260,6 +273,8 @@ const Contact = () => {
                   <label htmlFor="message" className="form-label">Message</label>
                   <textarea
                     id="message"
+                    name="message"
+                    autoComplete="off"
                     className={`form-control ${errors.message ? 'is-invalid' : ''}`}
                     placeholder="Tell me about your project..."
                     value={formData.message}

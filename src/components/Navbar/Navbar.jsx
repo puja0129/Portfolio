@@ -12,9 +12,9 @@ import {
 
 const NAV_ITEMS = [
   { id: 'projects', label: 'Work', href: '#projects' },
+  { id: 'blueprint', label: 'Blueprint', href: '#blueprint' },
   { id: 'about', label: 'About', href: '#about' },
-  { id: 'process', label: 'Process', href: '#process' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'experience', label: 'Journey', href: '#experience' },
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'contact', label: 'Contact', href: '#contact', opensModal: true }
 ];
@@ -30,12 +30,11 @@ const buildMailtoHref = (data) => {
   return `mailto:lakumpuja@gmail.com?subject=${subject}&body=${body}`;
 };
 
-const Navbar = ({ onNavigate }) => {
+const Navbar = ({ onNavigate, onOpenCommandPalette, reducedPref, onToggleMotion }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [hoveredNav, setHoveredNav] = useState(null);
-  const [reducedPref, setReducedPref] = useLocalStorageState('puja_motion_reduced', false);
 
   // Origin-Aware Contact Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -43,12 +42,11 @@ const Navbar = ({ onNavigate }) => {
   const triggerRef = useRef(null);
   const closeBtnRef = useRef(null);
 
-  // Persisted draft so user never loses typed message accidentally
   const [formData, setFormData] = useLocalStorageState('puja_header_inquiry_draft', EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [isShaking, setIsShaking] = useState(false);
   const shakeTimerRef = useRef(null);
-  const [submitState, setSubmitState] = useState('idle'); // idle | loading | ready | sent | error
+  const [submitState, setSubmitState] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [readyDraft, setReadyDraft] = useState(null);
 
@@ -74,16 +72,7 @@ const Navbar = ({ onNavigate }) => {
     });
   };
 
-  // Apply manual reduced-motion override to <html>
-  useEffect(() => {
-    if (reducedPref) {
-      document.documentElement.dataset.motion = 'reduced';
-    } else {
-      delete document.documentElement.dataset.motion;
-    }
-  }, [reducedPref]);
-
-  // Sliding underline indicator (#7 Tab Glide) tracks hovered item or active section
+  // Sliding underline indicator (#7 Tab Glide)
   const glideTarget = hoveredNav || activeSection || '';
   const { containerRef: navListRef, registerItem, indicator } = useSlidingIndicator(glideTarget, [isScrolled]);
 
@@ -100,7 +89,7 @@ const Navbar = ({ onNavigate }) => {
         const sections = document.querySelectorAll('section[id]');
         let currentSection = '';
         sections.forEach((section) => {
-          const sectionTop = section.offsetTop - 140;
+          const sectionTop = section.offsetTop - 150;
           const sectionHeight = section.offsetHeight;
           if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
             currentSection = section.getAttribute('id');
@@ -118,7 +107,6 @@ const Navbar = ({ onNavigate }) => {
     };
   }, []);
 
-  // Lock body scroll & support Escape when modal or mobile drawer is open
   useEffect(() => {
     if (!isModalOpen && !isMenuOpen) return undefined;
 
@@ -218,7 +206,6 @@ const Navbar = ({ onNavigate }) => {
       return;
     }
 
-    // If a real backend endpoint is configured via env var, perform genuine async POST
     if (CONTACT_ENDPOINT) {
       setSubmitState('loading');
       setStatusMessage('');
@@ -228,9 +215,7 @@ const Navbar = ({ onNavigate }) => {
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(formData)
         });
-        if (!res.ok) {
-          throw new Error(`Server returned ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
         setSubmitState('sent');
         setStatusMessage('Your message was submitted successfully.');
         setFormData(EMPTY_FORM);
@@ -244,8 +229,6 @@ const Navbar = ({ onNavigate }) => {
       return;
     }
 
-    // No backend configured on static site: never fake server delivery.
-    // Perform real clipboard draft copy & offer direct mailto launch.
     const formatted = `To: lakumpuja@gmail.com\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
     setSubmitState('loading');
     try {
@@ -276,7 +259,8 @@ const Navbar = ({ onNavigate }) => {
               if (onNavigate) onNavigate('hero');
             }}
           >
-            <span className="logo-symbol">L</span> LAKUM PUJA
+            <span className="logo-symbol">PL</span>
+            <span>LAKUM PUJA</span>
           </a>
 
           <nav aria-label="Primary navigation" className="nav-menu-desktop-wrap" ref={navListRef}>
@@ -316,8 +300,19 @@ const Navbar = ({ onNavigate }) => {
           <div className="nav-actions-wrap">
             <button
               type="button"
+              className="nav-cmd-btn"
+              onClick={onOpenCommandPalette}
+              aria-label="Open command palette (Ctrl+K)"
+              title="Command Palette (Ctrl+K)"
+            >
+              <i className="fas fa-terminal" aria-hidden="true" />
+              <span className="nav-cmd-label">⌘K</span>
+            </button>
+
+            <button
+              type="button"
               className={`nav-motion-btn ${reducedPref ? 'is-reduced' : ''}`}
-              onClick={() => setReducedPref((prev) => !prev)}
+              onClick={onToggleMotion}
               aria-pressed={reducedPref}
               title={reducedPref ? 'Enable animations' : 'Reduce animations'}
               aria-label={reducedPref ? 'Enable animations' : 'Reduce animations'}
@@ -325,16 +320,18 @@ const Navbar = ({ onNavigate }) => {
               <i className={`fas ${reducedPref ? 'fa-pause' : 'fa-wand-magic-sparkles'}`} aria-hidden="true" />
             </button>
 
-            <MagneticButton
-              type="button"
-              onClick={openModal}
-              className="btn btn-dark btn-sm"
-              strength={0.22}
-              maxOffset={6}
-            >
-              <span>Let&apos;s Talk</span>
-              <span className="fx-btn-arrow" aria-hidden="true">→</span>
-            </MagneticButton>
+            <span className="nav-talk-slot">
+              <MagneticButton
+                type="button"
+                onClick={openModal}
+                className="btn btn-dark btn-sm"
+                strength={0.22}
+                maxOffset={6}
+              >
+                <span>Let&apos;s Talk</span>
+                <span className="fx-btn-arrow" aria-hidden="true">→</span>
+              </MagneticButton>
+            </span>
 
             <button
               type="button"
@@ -351,7 +348,7 @@ const Navbar = ({ onNavigate }) => {
         </div>
       </header>
 
-      {/* #15 Origin-Aware Quick Inquiry Modal */}
+      {/* Compact #15 Origin-Aware Quick Inquiry Modal */}
       <div
         className={`fx-modal-backdrop ${isModalOpen ? 'is-open' : ''}`}
         role="dialog"
@@ -375,75 +372,74 @@ const Navbar = ({ onNavigate }) => {
             <i className="fas fa-times" aria-hidden="true"></i>
           </button>
 
-          <h3 id="header-modal-title" style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+          <h3 id="header-modal-title" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', fontWeight: 600, marginBottom: '0.25rem' }}>
             Get in Touch
           </h3>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '1.1rem', fontSize: '0.95rem' }}>
-            Drop a message to prepare an inquiry draft or reach me directly at{' '}
-            <a href="mailto:lakumpuja@gmail.com" className="fx-drawn-link" style={{ color: 'var(--text-main)', fontWeight: 700 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.65rem', marginBottom: '1rem', fontSize: '0.88rem', color: 'var(--atelier-bidwell)' }}>
+            <a href="mailto:lakumpuja@gmail.com" className="fx-drawn-link" style={{ color: 'var(--atelier-cloud)', fontWeight: 600 }}>
               lakumpuja@gmail.com
-            </a>.
-          </p>
-
-          <div style={{ marginBottom: '1.35rem' }}>
-            <CopyButton
-              text="lakumpuja@gmail.com"
-              label="Copy Email"
-              copiedLabel="Copied"
-            />
+            </a>
+            <CopyButton text="lakumpuja@gmail.com" label="Copy" copiedLabel="Copied" />
           </div>
 
-          <form
-            id="header-contact-form"
-            noValidate
-            onSubmit={handleSubmit}
-          >
-            <div className={`form-group ${errors.name && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.95rem' }}>
-              <label htmlFor="header-name" className="form-label">Your Name</label>
-              <input
-                type="text"
-                id="header-name"
-                className={`form-control ${errors.name ? 'is-invalid' : ''}`}
-                placeholder="Jane Doe"
-                value={formData.name}
-                onChange={handleChange}
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'header-name-error' : undefined}
-                required
-              />
-              {errors.name && (
-                <span id="header-name-error" className="form-error" style={{ display: 'block' }} role="alert">
-                  {errors.name}
-                </span>
-              )}
+          <form id="header-contact-form" noValidate onSubmit={handleSubmit}>
+            <div className="fx-modal-two-col">
+              <div className={`form-group ${errors.name && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.7rem' }}>
+                <label htmlFor="header-name" className="form-label">Your Name</label>
+                <input
+                  type="text"
+                  id="header-name"
+                  name="name"
+                  autoComplete="name"
+                  className={`form-control ${errors.name ? 'is-invalid' : ''}`}
+                  style={{ padding: '0.68rem 0.9rem' }}
+                  placeholder="Jane Doe"
+                  value={formData.name}
+                  onChange={handleChange}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'header-name-error' : undefined}
+                  required
+                />
+                {errors.name && (
+                  <span id="header-name-error" className="form-error" style={{ display: 'block' }} role="alert">
+                    {errors.name}
+                  </span>
+                )}
+              </div>
+
+              <div className={`form-group ${errors.email && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.7rem' }}>
+                <label htmlFor="header-email" className="form-label">Your Email</label>
+                <input
+                  type="email"
+                  id="header-email"
+                  name="email"
+                  autoComplete="email"
+                  className={`form-control ${errors.email ? 'is-invalid' : ''}`}
+                  style={{ padding: '0.68rem 0.9rem' }}
+                  placeholder="jane@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'header-email-error' : undefined}
+                  required
+                />
+                {errors.email && (
+                  <span id="header-email-error" className="form-error" style={{ display: 'block' }} role="alert">
+                    {errors.email}
+                  </span>
+                )}
+              </div>
             </div>
 
-            <div className={`form-group ${errors.email && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.95rem' }}>
-              <label htmlFor="header-email" className="form-label">Your Email</label>
-              <input
-                type="email"
-                id="header-email"
-                className={`form-control ${errors.email ? 'is-invalid' : ''}`}
-                placeholder="jane@example.com"
-                value={formData.email}
-                onChange={handleChange}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'header-email-error' : undefined}
-                required
-              />
-              {errors.email && (
-                <span id="header-email-error" className="form-error" style={{ display: 'block' }} role="alert">
-                  {errors.email}
-                </span>
-              )}
-            </div>
-
-            <div className={`form-group ${errors.subject && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.95rem' }}>
+            <div className={`form-group ${errors.subject && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '0.7rem' }}>
               <label htmlFor="header-subject" className="form-label">Subject</label>
               <input
                 type="text"
                 id="header-subject"
+                name="subject"
+                autoComplete="off"
                 className={`form-control ${errors.subject ? 'is-invalid' : ''}`}
+                style={{ padding: '0.68rem 0.9rem' }}
                 placeholder="Project Inquiry"
                 value={formData.subject}
                 onChange={handleChange}
@@ -458,12 +454,14 @@ const Navbar = ({ onNavigate }) => {
               )}
             </div>
 
-            <div className={`form-group ${errors.message && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '1.35rem' }}>
+            <div className={`form-group ${errors.message && isShaking ? 'fx-soft-shake' : ''}`} style={{ marginBottom: '1rem' }}>
               <label htmlFor="header-message" className="form-label">Message</label>
               <textarea
                 id="header-message"
+                name="message"
+                autoComplete="off"
                 className={`form-control ${errors.message ? 'is-invalid' : ''}`}
-                style={{ minHeight: '96px' }}
+                style={{ minHeight: '78px', padding: '0.68rem 0.9rem' }}
                 placeholder="Tell me about your project..."
                 value={formData.message}
                 onChange={handleChange}
@@ -533,10 +531,7 @@ const Navbar = ({ onNavigate }) => {
               <p style={{ margin: 0 }}>{statusMessage}</p>
               {readyDraft && (
                 <div className="fx-draft-actions">
-                  <a
-                    href={buildMailtoHref(readyDraft)}
-                    className="btn btn-dark btn-sm"
-                  >
+                  <a href={buildMailtoHref(readyDraft)} className="btn btn-dark btn-sm">
                     Open in Email App →
                   </a>
                   <CopyButton

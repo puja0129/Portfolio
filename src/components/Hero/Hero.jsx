@@ -2,9 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   MagneticButton,
   SkeletonImage,
+  ShrinkingHeadline,
   AmbientShapes
 } from '../UI/MotionPrimitives';
-import { useScrollVar, usePrefersReducedMotion } from '../../hooks/useMotion';
+import { PLMonogram } from '../UI/PLMonogram';
+import { useScrollVar, usePrefersReducedMotion, useSpotlightTilt } from '../../hooks/useMotion';
 
 const HERO_TITLES = [
   'Full Stack PHP & Laravel Developer',
@@ -12,6 +14,9 @@ const HERO_TITLES = [
   'Web Application Architect',
   'Problem Solver & Code Enthusiast'
 ];
+
+// Uses the live portrait URL directly to eliminate the 404 console error for missing local /images/hero_avatar.png
+const PORTRAIT_URL = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80';
 
 const Hero = ({ onNavigate }) => {
   const [typingText, setTypingText] = useState('');
@@ -21,6 +26,7 @@ const Hero = ({ onNavigate }) => {
 
   const reduced = usePrefersReducedMotion();
   const parallaxRef = useScrollVar('--hero-p', 'section', reduced);
+  const portraitSpotRef = useSpotlightTilt({ maxTilt: 2.5, velocityBoost: 0.6 });
 
   useEffect(() => {
     if (reduced) {
@@ -68,7 +74,6 @@ const Hero = ({ onNavigate }) => {
 
   // #17 Button to Progress + #4 Button to Tick — genuine fetch & Blob download
   const handleResumeDownload = async (e) => {
-    // Let modified clicks (new tab / middle click) use native <a> href
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
@@ -77,16 +82,16 @@ const Hero = ({ onNavigate }) => {
 
     if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
     setResumeState('loading');
-    setResumeProgress(0.15);
+    setResumeProgress(0.18);
 
     try {
       const response = await fetch('resume/Lakum_Puja_Resume.html');
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
-      setResumeProgress(0.62);
+      setResumeProgress(0.66);
       const blob = await response.blob();
-      setResumeProgress(0.95);
+      setResumeProgress(0.96);
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -114,28 +119,43 @@ const Hero = ({ onNavigate }) => {
 
   return (
     <section className="hero" id="hero" ref={parallaxRef}>
-      {/* Subtle animated gradient glow using existing palette */}
       <div className="hero-ambient-glow" aria-hidden="true" />
-      {/* #8 Grey Shapes */}
       <AmbientShapes variant="hero" />
 
       <div className="container hero-grid">
         <div className="hero-text-content">
+          {/* Editorial status row + custom PL monogram */}
+          <div className="hero-editorial-meta">
+            <PLMonogram size={42} label="Puja Lakum PL monogram" />
+            <span className="hero-status-pill">
+              <span className="hero-status-dot" aria-hidden="true" />
+              PHP &amp; Laravel Developer
+            </span>
+            <span>Gujarat, India · 2026</span>
+          </div>
+
           <span className="hero-greeting">Hello, I&apos;m</span>
 
-          <h1 className="hero-name" aria-label="Lakum Puja">
+          {/* Oversized asymmetrical headline with subtle scroll scaling (#2 Shrinking Headline) */}
+          <ShrinkingHeadline as="h1" className="hero-name" aria-label="Lakum Puja">
             <span className="hero-name-word-mask">
               <span className="hero-name-word" style={{ '--word-delay': '0.12s' }}>LAKUM</span>
-            </span>{' '}
-            <span className="hero-name-word-mask">
-              <span className="hero-name-word hero-name-sweep" style={{ '--word-delay': '0.24s' }}>PUJA</span>
             </span>
-          </h1>
+            <br />
+            <span className="hero-name-indent">
+              <span className="hero-name-word-mask">
+                <span className="hero-name-word hero-name-sweep" style={{ '--word-delay': '0.26s' }}>PUJA</span>
+              </span>
+            </span>
+          </ShrinkingHeadline>
+
+          {/* Thin animated grey-green rule */}
+          <div className="hero-editorial-rule" aria-hidden="true" />
 
           {/* #3 Drawn Underline beneath role accent */}
           <span className="hero-title-tag">
             <span className="fx-drawn-accent">
-              FULL STACK PHP &amp; LARAVEL DEVELOPER
+              THE DIGITAL ATELIER · FULL STACK WEB DEVELOPER
               <svg
                 className="fx-drawn-underline-svg"
                 viewBox="0 0 260 12"
@@ -159,8 +179,8 @@ const Hero = ({ onNavigate }) => {
                 display: 'inline-block',
                 height: '1.15em',
                 verticalAlign: 'text-bottom',
-                borderRight: '2px solid var(--bg-dark-accent)',
-                marginLeft: '2px',
+                borderRight: '2px solid var(--atelier-cloud)',
+                marginLeft: '3px',
                 animation: reduced ? 'none' : 'blink 1s step-end infinite'
               }}
             />
@@ -180,7 +200,7 @@ const Hero = ({ onNavigate }) => {
               maxOffset={8}
               onClick={() => onNavigate && onNavigate('projects')}
             >
-              <span>View My Work</span>
+              <span>View Exhibition</span>
               <span className="fx-btn-arrow" aria-hidden="true">→</span>
             </MagneticButton>
 
@@ -230,6 +250,10 @@ const Hero = ({ onNavigate }) => {
             </a>
           </div>
 
+          <div className="hero-microcopy">
+            MCA (2025–2027) · PHP 8+ · LARAVEL · MYSQL · PRESS CTRL+K TO EXPLORE
+          </div>
+
           <a
             href="#projects"
             className="hero-scroll-cue"
@@ -242,27 +266,31 @@ const Hero = ({ onNavigate }) => {
 
         <div className="hero-image-container">
           <div className="hero-image-parallax">
-            <div className="arch-frame">
-              {/* #10 Curtain Reveal + #12 Skeleton Handoff */}
-              <SkeletonImage
-                src="images/hero_avatar.png"
-                fallbackSrc="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
-                alt="Lakum Puja"
-                imgClassName="arch-img"
-                curtain
-                revealed
-                eager
-              />
+            {/* Local pointer-following light surface */}
+            <div className="hero-portrait-stage fx-spotlight-card" ref={portraitSpotRef}>
+              <div className="arch-frame">
+                {/* #10 Curtain Reveal + #12 Skeleton Handoff */}
+                <SkeletonImage
+                  src={PORTRAIT_URL}
+                  alt="Lakum Puja"
+                  imgClassName="arch-img"
+                  curtain
+                  revealed
+                  eager
+                />
+              </div>
             </div>
 
-            {/* Rotating Circular Badge with subtle opposite parallax */}
+            {/* Rotating Circular Badge — fixed textLength to eliminate SVG overlap */}
             <div className="hero-badge-parallax" aria-hidden="true">
               <div className="circle-badge">
                 <span className="badge-center-icon">✦</span>
                 <svg viewBox="0 0 100 100" className="badge-text-svg">
-                  <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-                  <text>
-                    <textPath href="#circlePath">FULL STACK DEVELOPER ✦ MCA STUDENT ✦</textPath>
+                  <defs>
+                    <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                  </defs>
+                  <text textLength="226" lengthAdjust="spacing">
+                    <textPath href="#circlePath" startOffset="0%">FULL STACK DEV · MCA · PL · </textPath>
                   </text>
                 </svg>
               </div>
