@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakum Puja - Resume</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --gray: #475569;
+      --light: #f8fafc;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--dark);
+      background-color: var(--light);
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .resume-container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    .header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .name {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 0;
+    }
+    .title {
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 14px;
+      color: var(--gray);
+      margin-top: 15px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    .item {
+      margin-bottom: 20px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .item-sub {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+    @media print {
+      .print-btn { display: none; }
+      body { padding: 0; background: #fff; }
+      .resume-container { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  
+  <div class="resume-container">
+    <div class="header">
+      <h1 class="name">LAKUM PUJA</h1>
+      <div class="title">Full Stack PHP & Laravel Developer</div>
+      <div class="contact-info">
+        <span>Email: lakumpuja@gmail.com</span> |
+        <span>Location: Gujarat, India</span> |
+        <span>GitHub: github.com/puja0129</span> |
+        <span>LinkedIn: linkedin.com/in/puja-lakum-2ab619283/</span>
+      </div>
+    </div>
+
+    <div class="section-title">Professional Summary</div>
+    <p>Dedicated and results-driven Full Stack PHP & Laravel Developer with solid academic foundations in Computer Applications (MCA & BCA). Experienced in building robust web applications, CRM systems, RESTful APIs, database architectures, and integrating modern AI services into PHP workflows.</p>
+
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-list">
+      <span class="skill-badge">PHP 8+</span>
+      <span class="skill-badge">Laravel</span>
+      <span class="skill-badge">JavaScript (ES6+)</span>
+      <span class="skill-badge">HTML5 & CSS3</span>
+      <span class="skill-badge">Bootstrap</span>
+      <span class="skill-badge">Node.js</span>
+      <span class="skill-badge">MySQL</span>
+      <span class="skill-badge">MongoDB</span>
+      <span class="skill-badge">Java</span>
+      <span class="skill-badge">Python</span>
+      <span class="skill-badge">Git & GitHub</span>
+      <span class="skill-badge">REST API Design</span>
+      <span class="skill-badge">Postman</span>
+      <span class="skill-badge">XAMPP</span>
+      <span class="skill-badge">Cursor AI</span>
+    </div>
+
+    <div class="section-title">Experience</div>
+    <div class="item">
+      <div class="item-header">
+        <span>PHP Developer Intern</span>
+        <span>2024 - Present</span>
+      </div>
+      <div class="item-sub">Software Development Company</div>
+      <ul>
+        <li>Developed dynamic web applications and custom CRM modules using PHP and Laravel.</li>
+        <li>Architected RESTful APIs for mobile and front-end integration with Postman testing.</li>
+        <li>Implemented secure user authentication, role-based permissions, and database queries in MySQL.</li>
+        <li>Integrated AI tools and APIs to enhance application automation and user experience.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Education</div>
+    <div class="item">
+      <div class="item-header">
+        <span>Master of Computer Applications (MCA)</span>
+        <span>Pursuing (2025 - 2027)</span>
+      </div>
+      <div class="item-sub">Computer Science & Information Technology</div>
+    </div>
+    <div class="item">
+      <div class="item-header">
+        <span>Bachelor of Computer Applications (BCA)</span>
+        <span>Completed</span>
+      </div>
+      <div class="item-sub">Computer Science & Information Technology</div>
+    </div>
+
+    <div class="section-title">Featured Projects</div>
+    <ul>
+      <li><strong>CRM System:</strong> Full-featured customer pipeline and analytics system built with PHP & Laravel.</li>
+      <li><strong>Hotel Management System:</strong> Reservation calendar, guest billing, and inventory tracking platform.</li>
+      <li><strong>Pharmacy Management System:</strong> POS billing, barcode scanning, and medicine stock expiration alerts.</li>
+      <li><strong>E-Commerce Portal:</strong> Responsive storefront with shopping cart, checkout, and order tracking.</li>
+      <li><strong>Question Paper Distribution System:</strong> Encrypted scheduled exam paper release platform.</li>
+    </ul>
+  </div>
+</body>
+</html>
