@@ -7,18 +7,22 @@ import {
   AmbientShapes,
   SectionIndicator
 } from '../UI/MotionPrimitives';
+import { SunsetScrollBackdrop, InkReveal, PondRippleSurface } from '../UI/SignatureEffects';
 import { PLMonogram } from '../UI/PLMonogram';
 import { useInView, useLocalStorageState } from '../../hooks/useMotion';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
+const CONTACT_EMAIL = 'lakumpooja808@gmail.com';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/puja-lakum';
+const GITHUB_URL = 'https://github.com/puja0129';
 
 const buildMailtoHref = (data) => {
   const subject = encodeURIComponent(data.subject || 'Portfolio Inquiry');
   const body = encodeURIComponent(
     `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
   );
-  return `mailto:lakumpuja@gmail.com?subject=${subject}&body=${body}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 };
 
 const Contact = () => {
@@ -29,7 +33,7 @@ const Contact = () => {
   const [submitState, setSubmitState] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [readyDraft, setReadyDraft] = useState(null);
-  const [contactRef, isVisible] = useInView({ threshold: 0.12 });
+  const [contactRef, isVisible] = useInView({ threshold: 0.1 });
 
   useEffect(() => {
     return () => {
@@ -114,7 +118,7 @@ const Contact = () => {
       return;
     }
 
-    const formatted = `To: lakumpuja@gmail.com\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
+    const formatted = `To: ${CONTACT_EMAIL}\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
     setSubmitState('loading');
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -134,68 +138,91 @@ const Contact = () => {
 
   return (
     <section className="contact" id="contact" ref={contactRef}>
+      <SunsetScrollBackdrop variant="contact" />
       <AmbientShapes variant="contact" />
 
       <div className="container">
-        <div className={`contact-cta-card reveal ${isVisible ? 'active is-visible' : ''}`}>
+        <PondRippleSurface className={`contact-cta-card reveal ${isVisible ? 'active is-visible' : ''}`}>
           <div className="contact-grid">
             <div>
-              <SectionIndicator index="07" label="Let's Create" />
-              <ShrinkingHeadline as="h2" className="section-title contact-oversized-title">
-                SOMETHING<br />
-                <span className="fx-drawn-accent font-serif">
-                  AMAZING
-                  <svg
-                    className="fx-drawn-underline-svg"
-                    viewBox="0 0 260 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path className="fx-drawn-underline-path" d="M2 8 Q130 2 258 7" />
-                  </svg>
-                </span>
-              </ShrinkingHeadline>
+              <SectionIndicator index="07" label="Contact" />
+              <InkReveal revealed={isVisible}>
+                <ShrinkingHeadline as="h2" className="section-title contact-oversized-title">
+                  LET&apos;S BUILD<br />
+                  SOMETHING<br />
+                  <span className="fx-drawn-accent font-serif">
+                    MEANINGFUL.
+                    <svg
+                      className="fx-drawn-underline-svg"
+                      viewBox="0 0 260 12"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path className="fx-drawn-underline-path" d="M2 8 Q130 2 258 7" />
+                    </svg>
+                  </span>
+                </ShrinkingHeadline>
+              </InkReveal>
 
-              <p style={{ color: 'var(--atelier-bidwell)', fontSize: '1.05rem', marginTop: '1.5rem', marginBottom: '2rem' }}>
-                Have a project in mind or looking for a skilled PHP/Laravel developer? I&apos;d love to hear about it.
+              <p style={{ color: 'var(--mono-silver)', fontSize: '1.05rem', marginTop: '1.5rem', marginBottom: '2rem', lineHeight: 1.75 }}>
+                Let&apos;s discuss web development, business applications, freelance projects, or full-time opportunities.
               </p>
 
-              <div style={{ marginBottom: '1.5rem' }}>
-                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--atelier-shady)', display: 'block' }}>
+              <div style={{ marginBottom: '1.4rem' }}>
+                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--mono-smoke)', display: 'block' }}>
                   Email
                 </span>
                 <div className="fx-contact-meta-row">
                   <a
-                    href="mailto:lakumpuja@gmail.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="fx-drawn-link"
-                    style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--atelier-cloud)' }}
+                    style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--mono-paper)' }}
                   >
-                    lakumpuja@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
                   <CopyButton
-                    text="lakumpuja@gmail.com"
-                    label="Copy"
-                    copiedLabel="Copied"
-                    ariaLabel="Copy email address lakumpuja@gmail.com"
+                    text={CONTACT_EMAIL}
+                    label="Copy Email"
+                    copiedLabel="Email Copied"
+                    ariaLabel={`Copy email address ${CONTACT_EMAIL}`}
                   />
                 </div>
               </div>
 
-              <div>
-                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--atelier-shady)', display: 'block' }}>
+              <div style={{ marginBottom: '1.4rem' }}>
+                <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--mono-smoke)', display: 'block' }}>
                   Location
                 </span>
-                <span style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--atelier-cloud)' }}>
-                  Gujarat, India
+                <span style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--mono-paper)' }}>
+                  Ahmedabad, Gujarat, India
                 </span>
+              </div>
+
+              <div className="social-links" style={{ marginTop: '1rem' }}>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-dark btn-sm"
+                >
+                  <i className="fab fa-linkedin-in" aria-hidden="true" /> LinkedIn
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-dark btn-sm"
+                >
+                  <i className="fab fa-github" aria-hidden="true" /> GitHub
+                </a>
               </div>
 
               <div className="contact-closing-signature">
                 <PLMonogram size={44} label="PL monogram" />
                 <div>
-                  <span className="contact-closing-name">Lakum Puja</span>
-                  <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', letterSpacing: '1.6px', color: 'var(--atelier-shady)', textTransform: 'uppercase' }}>
-                    Full Stack PHP &amp; Laravel
+                  <span className="contact-closing-name">Puja Lakum</span>
+                  <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', letterSpacing: '1.6px', color: 'var(--mono-smoke)', textTransform: 'uppercase' }}>
+                    Full Stack Developer · PHP &amp; Laravel
                   </div>
                 </div>
               </div>
@@ -211,7 +238,7 @@ const Contact = () => {
                     name="name"
                     autoComplete="name"
                     className={`form-control ${errors.name ? 'is-invalid' : ''}`}
-                    placeholder="Jane Doe"
+                    placeholder="Your name"
                     value={formData.name}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.name)}
@@ -233,7 +260,7 @@ const Contact = () => {
                     name="email"
                     autoComplete="email"
                     className={`form-control ${errors.email ? 'is-invalid' : ''}`}
-                    placeholder="jane@example.com"
+                    placeholder="you@example.com"
                     value={formData.email}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.email)}
@@ -255,7 +282,7 @@ const Contact = () => {
                     name="subject"
                     autoComplete="off"
                     className={`form-control ${errors.subject ? 'is-invalid' : ''}`}
-                    placeholder="Project Inquiry / Job Opportunity"
+                    placeholder="Web Development / Freelance / Opportunity"
                     value={formData.subject}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.subject)}
@@ -276,7 +303,7 @@ const Contact = () => {
                     name="message"
                     autoComplete="off"
                     className={`form-control ${errors.message ? 'is-invalid' : ''}`}
-                    placeholder="Tell me about your project..."
+                    placeholder="Tell me about your project or role..."
                     value={formData.message}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.message)}
@@ -318,7 +345,7 @@ const Contact = () => {
                       <><i className="fas fa-rotate-right" aria-hidden="true"></i> Retry Send</>
                     ) : (
                       <>
-                        <span>{CONTACT_ENDPOINT ? 'Get in Touch' : 'Prepare Email Draft'}</span>
+                        <span>{CONTACT_ENDPOINT ? 'Send Message' : 'Prepare Email Draft'}</span>
                         <span className="fx-btn-arrow" aria-hidden="true">→</span>
                       </>
                     )}
@@ -360,7 +387,7 @@ const Contact = () => {
               )}
             </div>
           </div>
-        </div>
+        </PondRippleSurface>
       </div>
     </section>
   );

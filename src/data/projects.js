@@ -1,9 +1,60 @@
+/**
+ * Project catalog for Black Monochrome × Experimental Motion.
+ *
+ * Strictly includes the 7 requested categories (Bus Ticket Booking excluded;
+ * no duplicate hotel-management or SEO entries).
+ *
+ * Verification status:
+ * - 'verified': details, tech stack, features, and GitHub URL preserved from existing local codebase.
+ * - 'pending':  live GitHub repository could not be accessed during this session
+ *               (permission prompt timed out); no links, metrics, features, or tech stacks invented.
+ */
+
 export const PROJECTS_DATA = [
   {
+    id: 'ai-local-business',
+    title: 'AI Local Business',
+    category: 'ai-saas',
+    categoryLabel: 'AI / Business Technology',
+    image: 'images/exhibit_ai_local.svg',
+    isConceptualPreview: true,
+    repoStatus: 'pending',
+    description: 'Conceptual exhibition preview listed under AI / Business Technology. Repository URL, verified technology stack, and feature notes will be added once repository inspection is permitted.',
+    tech: [],
+    features: [],
+    github: null,
+    demo: null,
+    monogram: 'AI',
+    repoSlug: null,
+    gridSpan: 'span-7',
+    signatureEffect: 'portal'
+  },
+  {
+    id: 'siteverve-seo',
+    title: 'SiteVerve SEO Audit Tool',
+    category: 'ai-saas',
+    categoryLabel: 'SaaS / SEO Technology',
+    image: 'images/exhibit_siteverve.svg',
+    isConceptualPreview: true,
+    repoStatus: 'pending',
+    description: 'Conceptual exhibition preview listed under SaaS / SEO Technology. Repository URL, verified technology stack, and audit workflow details will be linked after source inspection.',
+    tech: [],
+    features: [],
+    github: null,
+    demo: null,
+    monogram: 'SV',
+    repoSlug: null,
+    gridSpan: 'span-5',
+    signatureEffect: 'shutter'
+  },
+  {
     id: 'crm-system',
-    title: 'CRM System (Live System)',
-    category: 'laravel',
-    image: 'images/project_crm.svg',
+    title: 'CRM',
+    category: 'enterprise',
+    categoryLabel: 'Enterprise Software',
+    image: 'images/exhibit_crm.svg',
+    isConceptualPreview: true,
+    repoStatus: 'verified',
     description: 'Enterprise Customer Relationship Management platform featuring role-based access control, lead pipelines, activity logging, and real-time sales reporting.',
     tech: ['PHP 8.2', 'Laravel', 'MySQL', 'JavaScript', 'Chart.js'],
     features: [
@@ -14,10 +65,11 @@ export const PROJECTS_DATA = [
       'Exportable Reports (CSV/PDF) & Customer Profiling'
     ],
     github: 'https://github.com/puja0129/CRM',
-    demo: 'https://github.com/puja0129/CRM',
+    demo: null,
     monogram: 'CRM',
-    accent: '#3e4738',
     repoSlug: 'puja0129/CRM',
+    gridSpan: 'span-12',
+    signatureEffect: 'paper-burn',
     caseStudy: {
       problem: 'Sales teams managing leads across spreadsheets lacked role visibility, consistent follow-up tracking, and structured stage reporting.',
       contribution: 'Architected CRM modules, Laravel RESTful endpoints, MySQL relational schemas, RBAC permissions, and custom admin reporting views.',
@@ -33,15 +85,15 @@ export const PROJECTS_DATA = [
       architecture: {
         summary: 'Layered Laravel MVC architecture with role-gated controllers, Eloquent models, and asynchronous dashboard endpoints.',
         layers: [
-          { label: 'Presentation', detail: 'Blade Admin Views · Kanban UI · Chart.js' },
-          { label: 'Routing & Auth', detail: 'Role Middleware · FormRequest Validation · CSRF' },
-          { label: 'Domain Layer', detail: 'Lead Pipeline · Activity Logger · Notification Events' },
+          { label: 'Presentation', detail: 'Admin Views · Kanban UI · Chart.js' },
+          { label: 'Routing & Auth', detail: 'Role Middleware · Validation · CSRF' },
+          { label: 'Domain Layer', detail: 'Lead Pipeline · Activity Logger · Notifications' },
           { label: 'Persistence', detail: 'MySQL (users, roles, leads, deals, activities)' }
         ]
       },
       codeHighlight: {
         title: 'Representative RBAC Lead Scope Pattern',
-        note: 'Illustrative Laravel pattern showing role-scoped lead queries (not copied verbatim from a private deployment).',
+        note: 'Illustrative Laravel pattern showing role-scoped lead queries (not copied verbatim from a private repo).',
         language: 'PHP / Laravel',
         snippet: `public function scopeVisibleTo(Builder $query, User $user): Builder
 {
@@ -55,64 +107,13 @@ export const PROJECTS_DATA = [
     }
   },
   {
-    id: 'ecommerce',
-    title: 'KunjMart E-Commerce Platform',
-    category: 'laravel',
-    image: 'images/project_ecommerce.svg',
-    description: 'Modern shopping store with real-time product search, persistent shopping cart, secure checkout simulation, and order status tracking dashboard.',
-    tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Razorpay API'],
-    features: [
-      'Product Catalog with Instant Filtering & AJAX Search',
-      'Dynamic Shopping Cart & Saved Wishlist',
-      'Multi-Step Checkout with Payment Gateway Integration',
-      'User Order History & Live Delivery Status Tracking',
-      'Admin Product & Inventory Control Panel'
-    ],
-    github: 'https://github.com/puja0129/kunjmart',
-    demo: 'https://github.com/puja0129/kunjmart',
-    monogram: 'KM',
-    accent: '#b86b42',
-    repoSlug: 'puja0129/kunjmart',
-    caseStudy: {
-      problem: 'Shoppers needed a fast storefront with instant catalog filtering, reliable cart persistence, and transparent multi-step order status updates.',
-      contribution: 'Implemented storefront catalog browsing, AJAX search/filtering, cart and wishlist workflows, checkout integration with Razorpay API, and admin inventory controls.',
-      decisions: [
-        'Persisted cart and wishlist state in MySQL for authenticated shoppers so sessions survive across devices.',
-        'Split checkout into clear validation, payment confirmation, and order-record steps wrapped in database transactions.',
-        'Used lightweight AJAX endpoints for filtering without reloading the full catalog layout.'
-      ],
-      challenges: [
-        'Keeping displayed stock quantities synchronized with cart deductions during checkout.',
-        'Handling payment callback verification cleanly before transitioning order status.'
-      ],
-      architecture: {
-        summary: 'Storefront + admin panel sharing Eloquent catalog/order models with a dedicated payment verification flow.',
-        layers: [
-          { label: 'Storefront UI', detail: 'Catalog Grid · AJAX Search · Multi-Step Checkout' },
-          { label: 'API & Guards', detail: 'Cart Endpoints · Auth Session · Checkout Validation' },
-          { label: 'Commerce Services', detail: 'Order Builder · Razorpay Verification · Stock Sync' },
-          { label: 'Database', detail: 'MySQL (products, categories, carts, orders, items)' }
-        ]
-      },
-      codeHighlight: {
-        title: 'Representative Product Filter Query Pattern',
-        note: 'Illustrative Laravel pattern for safe parameterized catalog filtering.',
-        language: 'PHP / Laravel',
-        snippet: `$products = Product::query()
-    ->when($request->filled('q'), fn ($q) =>
-        $q->where('name', 'like', '%' . $request->string('q') . '%'))
-    ->when($request->filled('category'), fn ($q) =>
-        $q->where('category_id', $request->integer('category')))
-    ->where('stock', '>', 0)
-    ->paginate(12);`
-      }
-    }
-  },
-  {
     id: 'hotel-mgmt',
     title: 'Hotel Management System',
     category: 'systems',
-    image: 'images/project_hotel.svg',
+    categoryLabel: 'Hospitality Software',
+    image: 'images/exhibit_hotel.svg',
+    isConceptualPreview: true,
+    repoStatus: 'verified',
     description: 'End-to-end hotel administration platform managing room reservations, guest check-in/out workflows, billing invoice generation, and housekeeping status.',
     tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'CSS Grid'],
     features: [
@@ -123,10 +124,11 @@ export const PROJECTS_DATA = [
       'Financial Revenue & Room Occupancy Analytics'
     ],
     github: 'https://github.com/puja0129/hotel-management',
-    demo: 'https://github.com/puja0129/hotel-management',
+    demo: null,
     monogram: 'HM',
-    accent: '#8e764d',
     repoSlug: 'puja0129/hotel-management',
+    gridSpan: 'span-6',
+    signatureEffect: 'shutter',
     caseStudy: {
       problem: 'Front-desk operations required a single workspace coordinating room availability, guest check-in/out documents, housekeeping, and accurate billing.',
       contribution: 'Designed the reservation matrix, check-in/out lifecycle, PDF receipt generation, housekeeping status tracking, and MySQL booking schema.',
@@ -164,9 +166,12 @@ export const PROJECTS_DATA = [
   },
   {
     id: 'tours-travel',
-    title: 'Tours & Travel Portal',
+    title: 'Tours',
     category: 'web-apps',
-    image: 'images/project_travel.svg',
+    categoryLabel: 'Travel / Tourism',
+    image: 'images/exhibit_tours.svg',
+    isConceptualPreview: true,
+    repoStatus: 'verified',
     description: 'Feature-packed holiday booking and travel portal with interactive destination catalogs, custom itinerary request forms, and automated booking notifications.',
     tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript ES6', 'CSS3'],
     features: [
@@ -177,10 +182,11 @@ export const PROJECTS_DATA = [
       'Responsive Mobile-First Reservation Flow'
     ],
     github: 'https://github.com/puja0129/Tours',
-    demo: 'https://github.com/puja0129/Tours',
+    demo: null,
     monogram: 'TT',
-    accent: '#466d6b',
     repoSlug: 'puja0129/Tours',
+    gridSpan: 'span-6',
+    signatureEffect: 'ink',
     caseStudy: {
       problem: 'Travelers comparing packages across multiple destinations needed clear mobile-first browsing and an easy way to request tailored itineraries.',
       contribution: 'Built filterable destination pages, itinerary request validation, customer review ratings, automated inquiry notifications, and the admin package manager.',
@@ -217,9 +223,12 @@ export const PROJECTS_DATA = [
   },
   {
     id: 'pharmacy-mgmt',
-    title: 'Pharmacy Management System (Pharma)',
+    title: 'Pharma Management',
     category: 'systems',
-    image: 'images/project_pharmacy.svg',
+    categoryLabel: 'Inventory / Healthcare Software',
+    image: 'images/exhibit_pharma.svg',
+    isConceptualPreview: true,
+    repoStatus: 'verified',
     description: 'Smart healthcare inventory and point-of-sale system with automated medicine expiration alerts, stock level tracking, and prescription billing.',
     tech: ['PHP', 'Laravel', 'MySQL', 'Vanilla JS', 'BarCode API'],
     features: [
@@ -230,10 +239,11 @@ export const PROJECTS_DATA = [
       'Daily & Monthly Profit Margins Financial Reports'
     ],
     github: 'https://github.com/puja0129/Pharma',
-    demo: 'https://github.com/puja0129/Pharma',
+    demo: null,
     monogram: 'PH',
-    accent: '#4d7763',
     repoSlug: 'puja0129/Pharma',
+    gridSpan: 'span-7',
+    signatureEffect: 'ink',
     caseStudy: {
       problem: 'Pharmacy counters must bill quickly while guarding against expired batches, low-stock blind spots, and unlinked prescription records.',
       contribution: 'Created barcode-assisted POS billing, batch expiry/re-order alert logic, supplier purchase tracking, prescription file attachments, and margin reporting views.',
@@ -270,113 +280,21 @@ export const PROJECTS_DATA = [
     }
   },
   {
-    id: 'bus-booking',
-    title: 'Bus Ticket Booking System',
+    id: 'urja-solar',
+    title: 'Urja Solar',
     category: 'web-apps',
-    image: 'images/project_bus.svg',
-    description: 'Online transit ticketing portal with interactive seat layout selector, schedule search by origin/destination, and digital e-ticket generation.',
-    tech: ['PHP', 'MySQL', 'JavaScript', 'HTML5 Canvas'],
-    features: [
-      'Visual Interactive Bus Seat Matrix Selection',
-      'Route Schedule & Fare Management Engine',
-      'Instant Digital E-Ticket Generation with QR Code',
-      'Passenger Booking History & Ticket Cancellation',
-      'Bus Fleet Operator Admin Portal'
-    ],
-    github: 'https://github.com/puja0129/BusTicketBooking',
-    demo: 'https://github.com/puja0129/BusTicketBooking',
-    monogram: 'BB',
-    accent: '#5a6778',
-    repoSlug: 'puja0129/BusTicketBooking',
-    caseStudy: {
-      problem: 'Passengers needed an intuitive way to search transit schedules, pick exact seats visually, and receive verifiable digital tickets without counter queues.',
-      contribution: 'Built the interactive HTML5 Canvas seat matrix, origin/destination schedule search, QR e-ticket output, cancellation workflow, and operator management portal.',
-      decisions: [
-        'Rendered seats with clear free/booked/selected states mapped to persistent seat IDs per trip schedule.',
-        'Rechecked seat availability inside a server-side MySQL transaction before confirming bookings.',
-        'Generated unique ticket references linked to passenger history and cancellation status.'
-      ],
-      challenges: [
-        'Preventing two passengers from confirming the same seat on the same departure.',
-        'Keeping seat selection accurate across varying viewport widths.'
-      ],
-      architecture: {
-        summary: 'Transit search and booking portal backed by transactional seat allocation and QR e-ticket generation.',
-        layers: [
-          { label: 'Passenger UI', detail: 'Route Search · Canvas Seat Matrix · E-Ticket View' },
-          { label: 'Booking Logic', detail: 'Availability Lock · Fare Calc · Cancellation Flow' },
-          { label: 'Operator Portal', detail: 'Fleet Schedules · Route Fares · Manifests' },
-          { label: 'Database', detail: 'MySQL (buses, routes, schedules, tickets)' }
-        ]
-      },
-      codeHighlight: {
-        title: 'Representative Seat Allocation Guard',
-        note: 'Illustrative PHP/MySQL transaction preventing duplicate seat booking.',
-        language: 'PHP / PDO',
-        snippet: `$pdo->beginTransaction();
-$stmt = $pdo->prepare(
-    'SELECT seat_no FROM tickets WHERE schedule_id = ? AND status = "confirmed" FOR UPDATE'
-);
-$stmt->execute([$scheduleId]);
-$taken = $stmt->fetchAll(PDO::FETCH_COLUMN);
-// Reject if requested seat is already in $taken before INSERT`
-      }
-    }
-  },
-  {
-    id: 'question-distribution',
-    title: 'Question Paper Distribution System (QPDS)',
-    category: 'systems',
-    image: 'images/project_exam.svg',
-    description: 'High-security encrypted question paper delivery platform designed for educational institutions with scheduled key unlocks and access audit logs.',
-    tech: ['PHP', 'Laravel', 'MySQL', 'Encryption APIs'],
-    features: [
-      'AES-256 Encrypted Storage of Examination Papers',
-      'Scheduled Time-Based Key Unlocking Engine',
-      'Role-Based Exam Center Verification & OTP',
-      'Comprehensive Immutable Access Audit Logs',
-      'Watermarked PDF Distribution on Unlock'
-    ],
-    github: 'https://github.com/puja0129/Qpds',
-    demo: 'https://github.com/puja0129/Qpds',
-    monogram: 'QP',
-    accent: '#6e5662',
-    repoSlug: 'puja0129/Qpds',
-    caseStudy: {
-      problem: 'Educational institutions distributing exam papers digitally face strict confidentiality requirements: zero early access, verified centers, and traceable accountability.',
-      contribution: 'Implemented AES-256 encrypted storage workflows, time-window unlock checks, OTP center verification, immutable audit logging, and watermarked PDF delivery.',
-      decisions: [
-        'Enforced unlock eligibility strictly via server clock comparisons rather than client timers.',
-        'Recorded every access attempt (allowed or denied) with actor, center, timestamp, and action in append-only audit rows.',
-        'Applied dynamic watermarking at release time to trace each downloaded copy to its exam center.'
-      ],
-      challenges: [
-        'Ensuring unencrypted papers are never served directly from publicly reachable storage paths.',
-        'Keeping OTP verification and release timing reliable across exam center logins.'
-      ],
-      architecture: {
-        summary: 'Security-focused release pipeline combining encrypted private storage, server-side unlock gates, and audit logging.',
-        layers: [
-          { label: 'Center Portal', detail: 'Role Login · OTP Verification · Release View' },
-          { label: 'Security Gate', detail: 'Time-Window Check · AES-256 Decrypt · Watermark' },
-          { label: 'Audit Trail', detail: 'Append-Only Access Logs · Center Attribution' },
-          { label: 'Private Storage', detail: 'Non-Public Disk + MySQL Metadata' }
-        ]
-      },
-      codeHighlight: {
-        title: 'Representative Scheduled Unlock Gate Pattern',
-        note: 'Illustrative server-side check enforcing release window and OTP state.',
-        language: 'PHP / Laravel',
-        snippet: `abort_if(now()->lt($paper->unlock_at), 403, 'Paper is locked.');
-abort_unless($session->otp_verified_at !== null, 403, 'OTP required.');
-
-AuditLog::create([
-    'paper_id'  => $paper->id,
-    'center_id' => $user->center_id,
-    'action'    => 'paper_unlocked',
-    'logged_at' => now(),
-]);`
-      }
-    }
+    categoryLabel: 'Renewable Energy / Business Website',
+    image: 'images/exhibit_solar.svg',
+    isConceptualPreview: true,
+    repoStatus: 'pending',
+    description: 'Conceptual exhibition preview listed under Renewable Energy / Business Website. Verified source stack, live URL, and feature list will be added once the repository is inspected.',
+    tech: [],
+    features: [],
+    github: null,
+    demo: null,
+    monogram: 'US',
+    repoSlug: null,
+    gridSpan: 'span-5',
+    signatureEffect: 'curtain'
   }
 ];

@@ -1,0 +1,888 @@
+/* ==========================================================================
+   ELECTRIC EDITORIAL — OBSIDIAN × ACID LIME × ELECTRIC VIOLET × SILVER
+   Exact Palette:
+     #0B0B0D Obsidian Black  | #19191F Graphite       | #C6FF3D Acid Lime
+     #9B7BFF Electric Violet | #D4D4D8 Liquid Silver  | #F5F5F7 Soft White
+   ========================================================================== */
+
+:root {
+  --el-black: #0B0B0D;
+  --el-graphite: #19191F;
+  --el-lime: #C6FF3D;
+  --el-violet: #9B7BFF;
+  --el-silver: #D4D4D8;
+  --el-white: #F5F5F7;
+
+  /* Remap shared tokens cleanly */
+  --mono-obsidian: #0B0B0D;
+  --mono-charcoal: #19191F;
+  --mono-graphite: #22222B;
+  --mono-smoke: #9A9AA6;
+  --mono-silver: #D4D4D8;
+  --mono-paper: #F5F5F7;
+  --mono-white: #FFFFFF;
+
+  --atelier-black: #0B0B0D;
+  --atelier-orchid: #19191F;
+  --atelier-urban: #22222B;
+  --atelier-heritage: #D4D4D8;
+  --atelier-shady: #A1A1AA;
+  --atelier-bidwell: #D4D4D8;
+  --atelier-cloud: #F5F5F7;
+
+  --bg-primary: #0B0B0D;
+  --bg-secondary: #19191F;
+  --bg-card: #19191F;
+  --bg-card-hover: #22222B;
+  --bg-dark-accent: #19191F;
+  --bg-dark-card: #0B0B0D;
+
+  --text-main: #F5F5F7;
+  --text-muted: #D4D4D8;
+  --text-light: #F5F5F7;
+  --text-light-muted: #D4D4D8;
+
+  --accent-olive: #C6FF3D;
+  --accent-gold: #9B7BFF;
+  --accent-terracotta: #C6FF3D;
+
+  --border-subtle: rgba(212, 212, 216, 0.14);
+  --border-dark-subtle: rgba(212, 212, 216, 0.18);
+
+  --shape-olive: rgba(155, 123, 255, 0.08);
+  --shape-sage: rgba(198, 255, 61, 0.06);
+  --shape-gold: rgba(212, 212, 216, 0.05);
+  --shape-border: rgba(212, 212, 216, 0.14);
+}
+
+html,
+body {
+  background-color: var(--el-black);
+  color: var(--el-white);
+}
+
+::selection {
+  background: var(--el-lime);
+  color: var(--el-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--el-lime), var(--el-violet));
+  border-radius: 4px;
+}
+
+/* Global accessible focus ring in Acid Lime */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--el-lime);
+  outline-offset: 3px;
+}
+
+/* Scroll Progress bar — sleek lime → violet edge */
+#scroll-progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--el-lime), var(--el-silver) 58%, var(--el-violet));
+}
+
+/* Primary Buttons — Acid Lime with Obsidian Black AAA ink (16.2:1 contrast) */
+.btn-dark {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+  box-shadow: 0 10px 28px rgba(198, 255, 61, 0.22);
+}
+
+.btn-dark:hover {
+  background: #D6FF68;
+  border-color: #D6FF68;
+  color: var(--el-black);
+  box-shadow: 0 14px 36px rgba(198, 255, 61, 0.34);
+}
+
+.btn-outline-dark {
+  background: rgba(25, 25, 31, 0.45);
+  color: var(--el-white);
+  border-color: rgba(212, 212, 216, 0.32);
+}
+
+.btn-outline-dark:hover {
+  background: var(--el-white);
+  color: var(--el-black);
+  border-color: var(--el-white);
+}
+
+/* Navbar active states & lime Tab Glide */
+.navbar.scrolled {
+  background: rgba(11, 11, 13, 0.72);
+  border-bottom-color: rgba(212, 212, 216, 0.14);
+}
+
+.logo-symbol {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+  font-weight: 800;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--el-lime);
+}
+
+.fx-tab-glide-bar {
+  background: var(--el-lime);
+  height: 2px;
+  box-shadow: 0 0 12px rgba(198, 255, 61, 0.5);
+}
+
+.nav-cmd-btn:hover {
+  border-color: var(--el-lime);
+  color: var(--el-lime);
+}
+
+.nav-motion-btn.is-reduced {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+/* Progress / Copy / Hold micro-interactions */
+.fx-progress-btn.is-success,
+.fx-copy-btn.is-copied,
+.fx-hold-btn.is-done {
+  background: var(--el-lime) !important;
+  border-color: var(--el-lime) !important;
+  color: var(--el-black) !important;
+}
+
+.fx-copy-btn:hover {
+  border-color: var(--el-lime);
+  color: var(--el-lime);
+  background: var(--el-graphite);
+}
+
+.fx-hold-fill {
+  background: linear-gradient(90deg, rgba(155, 123, 255, 0.45), rgba(198, 255, 61, 0.55));
+}
+
+.form-control:focus {
+  border-color: var(--el-lime);
+  box-shadow: 0 0 0 3px rgba(198, 255, 61, 0.16);
+}
+
+.form-control.is-invalid {
+  border-color: var(--el-violet);
+  box-shadow: 0 0 0 3px rgba(155, 123, 255, 0.2);
+}
+
+.form-error {
+  color: #C3ADFF;
+}
+
+/* --------------------------------------------------------------------------
+   HERO — Dramatic Obsidian × Violet Light Source × Lime Accents × 3D Layers
+   -------------------------------------------------------------------------- */
+.hero {
+  background: var(--el-black);
+}
+
+.hero-ambient-glow {
+  background:
+    radial-gradient(ellipse 46% 42% at 78% 36%, rgba(155, 123, 255, 0.26), transparent 72%),
+    radial-gradient(ellipse 38% 36% at 18% 72%, rgba(198, 255, 61, 0.09), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 54% 18%, rgba(212, 212, 216, 0.06), transparent 72%);
+}
+
+.sig-sunset-halo {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(155, 123, 255, calc(0.18 - var(--sunset-p, 0) * 0.1)) 0%,
+    rgba(198, 255, 61, 0.05) 42%,
+    transparent 74%
+  );
+}
+
+.sig-sunset-ridge.ridge-back {
+  background: rgba(25, 25, 31, 0.65);
+}
+.sig-sunset-ridge.ridge-mid {
+  background: rgba(18, 18, 24, 0.88);
+}
+.sig-sunset-ridge.ridge-front {
+  background: #0B0B0D;
+}
+
+/* Flashlight grid illuminates with subtle lime-silver drafting light */
+.sig-flashlight-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 255, 61, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 123, 255, 0.14) 1px, transparent 1px);
+}
+
+.sig-flashlight-words {
+  color: rgba(198, 255, 61, 0.11);
+}
+
+.hero-status-pill {
+  border-color: rgba(198, 255, 61, 0.42);
+  color: var(--el-white);
+}
+
+.hero-status-dot {
+  background: var(--el-lime);
+  box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.7);
+}
+
+@keyframes fx-atelier-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(198, 255, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 255, 61, 0); }
+}
+
+.atelier-monogram-frame {
+  stroke: rgba(198, 255, 61, 0.55);
+}
+
+.atelier-monogram-stroke {
+  stroke: var(--el-lime);
+}
+
+.hero-greeting {
+  color: var(--el-lime);
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hero-name {
+  color: var(--el-white);
+}
+
+.hero-name-sweep {
+  background: linear-gradient(
+    112deg,
+    #F5F5F7 18%,
+    #C6FF3D 42%,
+    #9B7BFF 58%,
+    #F5F5F7 78%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-editorial-rule {
+  background: linear-gradient(90deg, var(--el-lime), var(--el-violet) 55%, transparent);
+  height: 1.5px;
+}
+
+.fx-drawn-underline-path {
+  stroke: var(--el-lime);
+  stroke-width: 2.8;
+}
+
+.typing-text {
+  color: var(--el-lime);
+}
+
+/* Layered 3D Violet-Lit Hero Composition */
+.hero-3d-composition {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem;
+}
+
+.hero-violet-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 123, 255, 0.42) 0%, rgba(155, 123, 255, 0.08) 52%, transparent 74%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, calc((var(--hero-p, 0.5) - 0.5) * -30px), 0);
+}
+
+.hero-prism-frame {
+  position: absolute;
+  border-radius: 214px 214px 18px 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-prism-frame.is-back {
+  inset: -6px 10px 18px -12px;
+  border: 1px solid rgba(155, 123, 255, 0.42);
+  transform: rotate(-4deg);
+}
+
+.hero-prism-frame.is-front {
+  inset: 14px -10px -6px 14px;
+  border: 1px solid rgba(198, 255, 61, 0.35);
+  transform: rotate(3deg);
+}
+
+.hero-portrait-stage {
+  position: relative;
+  z-index: 2;
+  background: rgba(25, 25, 31, 0.6);
+  border-color: rgba(212, 212, 216, 0.24);
+}
+
+.hero-portrait-stage::before {
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(198, 255, 61, 0.2),
+    rgba(155, 123, 255, 0.08) 45%,
+    transparent 70%
+  );
+}
+
+.arch-frame .fx-skeleton-img {
+  filter: grayscale(70%) contrast(1.08) brightness(0.92);
+}
+
+.hero-portrait-stage:hover .arch-frame .fx-skeleton-img {
+  filter: grayscale(0%) contrast(1.04) brightness(0.98);
+}
+
+.hero-floating-chip {
+  position: absolute;
+  bottom: 22px;
+  left: -26px;
+  z-index: 6;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--el-lime);
+  border: 1px solid rgba(198, 255, 61, 0.4);
+  background: rgba(11, 11, 13, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+}
+
+.circle-badge {
+  border-color: rgba(198, 255, 61, 0.35);
+}
+
+.badge-center-icon {
+  color: var(--el-lime);
+}
+
+.hero-scroll-line::after {
+  background: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   HIGH-CONTRAST ACID LIME STATS STRIP (Intentional Rhythm Break!)
+   -------------------------------------------------------------------------- */
+.stats-strip {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-top: 1px solid rgba(11, 11, 13, 0.12);
+  border-bottom: 1px solid rgba(11, 11, 13, 0.12);
+  padding: 2.8rem 0;
+}
+
+.stats-number {
+  color: var(--el-black);
+  font-weight: 700;
+}
+
+.stats-label {
+  color: rgba(11, 11, 13, 0.78);
+  font-weight: 800;
+}
+
+.stats-strip-item {
+  border-right-color: rgba(11, 11, 13, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   SILK DIVIDERS matching #0B0B0D <-> #19191F <-> #C6FF3D
+   -------------------------------------------------------------------------- */
+.sig-silk-divider.is-obsidian {
+  background: var(--el-graphite);
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-back {
+  fill: rgba(155, 123, 255, 0.08);
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-front {
+  fill: var(--el-black);
+}
+
+.sig-silk-divider.is-charcoal {
+  background: var(--el-black);
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-back {
+  fill: rgba(198, 255, 61, 0.06);
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-front {
+  fill: var(--el-graphite);
+}
+
+.sig-silk-divider.is-from-lime {
+  background: var(--el-lime);
+}
+.sig-silk-divider.is-from-lime .sig-silk-wave-back {
+  fill: rgba(155, 123, 255, 0.25);
+}
+.sig-silk-divider.is-from-lime .sig-silk-wave-front {
+  fill: var(--el-black);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEADERS & INDICATORS
+   -------------------------------------------------------------------------- */
+.fx-indicator-num {
+  color: var(--el-lime);
+}
+
+.fx-indicator-rule {
+  background: linear-gradient(90deg, var(--el-lime), var(--el-violet));
+}
+
+.section-title .font-serif {
+  color: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   PROJECT EXHIBITION — Obsidian Canvas + Lime/Violet Interactive Depth
+   -------------------------------------------------------------------------- */
+.projects {
+  background: var(--el-black);
+}
+
+.fx-filter-tabs,
+.fx-toggle-squash,
+.fx-search-expand {
+  background: var(--el-graphite);
+  border-color: rgba(212, 212, 216, 0.16);
+}
+
+.fx-tab-pill-glider,
+.fx-toggle-thumb {
+  background: var(--el-lime);
+  box-shadow: 0 6px 18px rgba(198, 255, 61, 0.28);
+}
+
+.fx-filter-tab.is-active,
+.fx-filter-tab.is-active:hover,
+.fx-toggle-option.is-active {
+  color: var(--el-black);
+}
+
+.project-card.fx-spotlight-card {
+  background: var(--el-graphite);
+  border-color: rgba(212, 212, 216, 0.14);
+}
+
+.project-card.fx-spotlight-card:hover {
+  border-color: rgba(198, 255, 61, 0.65);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(198, 255, 61, 0.22);
+}
+
+.project-card-accent-bar {
+  background: linear-gradient(90deg, var(--el-lime), var(--el-violet));
+}
+
+/* Alternate violet spotlight for odd supporting cards */
+.exhibit-card-wrap:nth-child(even) .project-card.fx-spotlight-card:hover {
+  border-color: rgba(155, 123, 255, 0.68);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(155, 123, 255, 0.24);
+}
+
+.exhibit-card-wrap:nth-child(even) .fx-spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(155, 123, 255, 0.2),
+    transparent 65%
+  );
+}
+
+.fx-spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(198, 255, 61, 0.14),
+    transparent 65%
+  );
+}
+
+.fx-spotlight-border {
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(198, 255, 61, 0.72),
+    transparent 70%
+  );
+}
+
+.exhibit-card-wrap:nth-child(even) .fx-spotlight-border {
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(155, 123, 255, 0.78),
+    transparent 70%
+  );
+}
+
+.project-card-num {
+  color: rgba(198, 255, 61, 0.88);
+}
+
+.project-card:hover .project-arrow-btn {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+.project-card:hover .project-logo-badge {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+.exhibit-pending-pill {
+  border-color: rgba(155, 123, 255, 0.55);
+  color: #C7B4FF;
+}
+
+/* Paper Burn rim infused with lime-white spark + charcoal dissolve */
+.sig-burn-edge {
+  box-shadow:
+    inset 0 0 0 5px #C6FF3D,
+    inset 0 0 26px 10px #9B7BFF,
+    0 0 28px 6px rgba(198, 255, 61, 0.45);
+}
+
+/* Portal Zoom — Electric Violet × Acid Lime expanding aperture */
+.sig-portal-ring {
+  background: radial-gradient(circle, transparent 40%, rgba(155, 123, 255, 0.34) 68%, rgba(11, 11, 13, 0.9) 100%);
+  border: 2px solid var(--el-lime);
+  box-shadow: 0 0 40px rgba(155, 123, 255, 0.45);
+}
+
+.fx-carousel-progress-fill {
+  background: linear-gradient(90deg, var(--el-lime), var(--el-violet));
+}
+
+.fx-carousel-dot.is-active {
+  background: var(--el-lime);
+}
+
+.fx-nav-circle-btn:hover:not(:disabled) {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+/* Liquid Heart — crisp Acid Lime wave fill */
+.fx-liquid-heart:hover {
+  border-color: var(--el-lime);
+  color: var(--el-lime);
+}
+
+.fx-liquid-heart.is-liked {
+  border-color: var(--el-lime);
+  background: rgba(198, 255, 61, 0.14);
+  color: var(--el-lime);
+}
+
+.fx-heart-liquid,
+.fx-heart-droplets span {
+  fill: var(--el-lime);
+  background: var(--el-lime);
+}
+
+.sig-ripple-ring {
+  background: radial-gradient(circle, rgba(198, 255, 61, 0.18) 0%, rgba(155, 123, 255, 0.12) 45%, transparent 70%);
+  border-color: rgba(198, 255, 61, 0.55);
+}
+
+/* Case Study Explorer Tabs */
+.cs-tab-btn.is-active {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   LIVING CODE BLUEPRINT — Silver edges, Lime active nodes, Violet signal
+   -------------------------------------------------------------------------- */
+.blueprint-section {
+  background: var(--el-graphite);
+}
+
+.bp-frame {
+  background: rgba(11, 11, 13, 0.62);
+  border-color: rgba(212, 212, 216, 0.18);
+}
+
+.bp-note-badge {
+  border-color: rgba(155, 123, 255, 0.42);
+  color: #D2C4FF;
+}
+
+.bp-node-btn.is-active {
+  background: rgba(198, 255, 61, 0.12);
+  border-color: var(--el-lime);
+  color: var(--el-lime);
+}
+
+.bp-node-btn.is-project.is-active {
+  background: rgba(155, 123, 255, 0.14);
+  border-color: var(--el-violet);
+  color: var(--el-white);
+}
+
+.bp-edge {
+  stroke: rgba(212, 212, 216, 0.22);
+}
+
+.bp-edge.is-highlighted {
+  stroke: var(--el-lime);
+  stroke-width: 2.3;
+}
+
+.bp-edge.is-violet {
+  stroke: var(--el-violet);
+  stroke-width: 2.3;
+}
+
+.bp-signal-dot {
+  fill: var(--el-lime);
+  filter: drop-shadow(0 0 6px rgba(198, 255, 61, 0.85));
+}
+
+.bp-signal-dot.is-violet {
+  fill: var(--el-violet);
+  filter: drop-shadow(0 0 6px rgba(155, 123, 255, 0.9));
+}
+
+.er-table-card.is-selected {
+  border-color: var(--el-lime);
+}
+
+.er-table-card.is-related {
+  border-color: var(--el-violet);
+}
+
+.api-method {
+  background: var(--el-lime);
+  color: var(--el-black);
+}
+
+/* --------------------------------------------------------------------------
+   ABOUT — Editorial Contrast Soft-White Availability Card & Lime Indices
+   -------------------------------------------------------------------------- */
+.about {
+  background: var(--el-black);
+}
+
+.about-availability-card {
+  background: var(--el-white);
+  border-color: var(--el-white);
+  color: var(--el-black);
+  border-left: 4px solid var(--el-lime);
+}
+
+.about-availability-card .cs-card-label {
+  color: rgba(11, 11, 13, 0.62);
+}
+
+.about-availability-card p {
+  color: var(--el-black) !important;
+  font-weight: 600;
+}
+
+.about-exp-bullet {
+  background: var(--el-lime);
+}
+
+.skill-cat-num {
+  color: var(--el-lime);
+}
+
+.skill-cat-card.fx-spotlight-card:hover {
+  border-color: rgba(198, 255, 61, 0.5);
+}
+
+.arch-decor-frame .fx-skeleton-img {
+  filter: grayscale(40%) contrast(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   PROCESS & EXPERIENCE — Acid Lime -> Electric Violet Timeline Draw
+   -------------------------------------------------------------------------- */
+.process {
+  background: var(--el-graphite);
+}
+
+.process-connector-fill {
+  stroke: var(--el-lime);
+}
+
+.process-num {
+  color: var(--el-lime);
+}
+
+.process-step:hover .process-step-dot {
+  background: var(--el-lime);
+  border-color: var(--el-lime);
+}
+
+.experience {
+  background: var(--el-black);
+}
+
+.timeline-rail-fill {
+  background: linear-gradient(180deg, var(--el-lime), var(--el-violet));
+}
+
+.timeline-item::before {
+  border-color: var(--el-lime);
+  box-shadow: 0 0 0 4px rgba(198, 255, 61, 0.14);
+}
+
+.timeline-item:hover::before {
+  background: var(--el-lime);
+}
+
+.timeline-date {
+  color: var(--el-lime);
+}
+
+.tl-expand-btn:hover {
+  border-color: var(--el-lime);
+  color: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   SERVICES — Graphite Cards with Alternating Lime / Violet Character
+   -------------------------------------------------------------------------- */
+.services {
+  background: var(--el-graphite);
+}
+
+.service-card-index {
+  color: var(--el-lime);
+}
+
+.services-grid > div:nth-child(even) .service-card-index {
+  color: var(--el-violet);
+}
+
+.services-grid > div:nth-child(even) .service-card.fx-spotlight-card:hover {
+  border-color: rgba(155, 123, 255, 0.62);
+}
+
+.service-card.fx-spotlight-card:hover {
+  border-color: rgba(198, 255, 61, 0.62);
+}
+
+.service-card:hover .service-card-footer {
+  color: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   TESTIMONIALS — Selective Electric Violet Ambient Bloom
+   -------------------------------------------------------------------------- */
+.testimonials-section {
+  background:
+    radial-gradient(ellipse 56% 62% at 50% 50%, rgba(155, 123, 255, 0.16), transparent 72%),
+    var(--el-black);
+}
+
+.quote-icon {
+  color: var(--el-lime);
+}
+
+.testimonials-section .fx-liquid-heart.is-liked {
+  border-color: var(--el-lime);
+  background: rgba(198, 255, 61, 0.14);
+  color: var(--el-lime);
+}
+
+.testimonials-section .fx-liquid-heart.is-liked .fx-heart-liquid,
+.testimonials-section .fx-liquid-heart.is-liked .fx-heart-droplets span {
+  fill: var(--el-lime);
+  background: var(--el-lime);
+}
+
+/* --------------------------------------------------------------------------
+   CONTACT CLOSING — Violet Atmospheric Depth + Acid Lime Drawn Underline
+   -------------------------------------------------------------------------- */
+.contact {
+  background:
+    radial-gradient(ellipse 52% 48% at 18% 52%, rgba(155, 123, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 38% at 86% 24%, rgba(198, 255, 61, 0.08), transparent 70%),
+    var(--el-black);
+}
+
+.contact-cta-card {
+  background: rgba(25, 25, 31, 0.88);
+  border-color: rgba(212, 212, 216, 0.18);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+#back-to-top {
+  background: var(--el-lime);
+  color: var(--el-black);
+  border-color: var(--el-lime);
+}
+
+.cmd-item.is-active,
+.cmd-item:hover {
+  background: rgba(198, 255, 61, 0.12);
+  color: var(--el-lime);
+}
+
+.cmd-input-row {
+  border-bottom-color: rgba(198, 255, 61, 0.16);
+}
+
+.footer {
+  background: var(--el-black);
+}
+
+@media (max-width: 768px) {
+  .hero-floating-chip {
+    left: 10px;
+    bottom: 12px;
+  }
+  .hero-prism-frame.is-back,
+  .hero-prism-frame.is-front {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-sweep {
+    -webkit-text-fill-color: var(--el-white);
+    background: none;
+  }
+  .bp-signal-dot {
+    display: none;
+  }
+}
+
+html[data-motion='reduced'] .hero-name-sweep {
+  -webkit-text-fill-color: var(--el-white);
+  background: none;
+}
+
+html[data-motion='reduced'] .bp-signal-dot {
+  display: none;
+}

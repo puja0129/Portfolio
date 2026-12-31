@@ -1,6 +1,6 @@
 /**
  * Representative schemas, local sample API payloads, and Laravel patterns
- * illustrating Puja Lakum's documented project domains.
+ * illustrating verified project domains (CRM, Hotel Management, Pharma Management).
  *
  * IMPORTANT: All request/response demos run 100% locally against safe sample data
  * and are NOT connected to any live production backend.
@@ -14,8 +14,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'roles',
         name: 'roles',
-        x: 4,
-        y: 12,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'slug', type: 'VARCHAR(32)', key: 'UQ' },
@@ -26,8 +24,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'users',
         name: 'users',
-        x: 36,
-        y: 10,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'role_id', type: 'BIGINT', key: 'FK' },
@@ -39,8 +35,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'leads',
         name: 'leads',
-        x: 68,
-        y: 10,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'assigned_to', type: 'BIGINT', key: 'FK' },
@@ -52,8 +46,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'activities',
         name: 'activities',
-        x: 36,
-        y: 58,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'lead_id', type: 'BIGINT', key: 'FK' },
@@ -65,8 +57,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'deals',
         name: 'deals',
-        x: 68,
-        y: 58,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'lead_id', type: 'BIGINT', key: 'FK' },
@@ -91,8 +81,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'rooms',
         name: 'rooms',
-        x: 6,
-        y: 12,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'room_no', type: 'VARCHAR(16)', key: 'UQ' },
@@ -104,8 +92,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'guests',
         name: 'guests',
-        x: 6,
-        y: 58,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'full_name', type: 'VARCHAR(100)' },
@@ -117,8 +103,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'bookings',
         name: 'bookings',
-        x: 38,
-        y: 28,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'room_id', type: 'BIGINT', key: 'FK' },
@@ -130,8 +114,6 @@ export const SCHEMA_MODELS = {
       {
         id: 'invoices',
         name: 'invoices',
-        x: 70,
-        y: 28,
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
           { name: 'booking_id', type: 'BIGINT', key: 'FK' },
@@ -147,67 +129,58 @@ export const SCHEMA_MODELS = {
       { from: 'bookings', to: 'invoices', label: '1 : 1' }
     ]
   },
-  qpds: {
-    name: 'QPDS Vault',
-    subtitle: 'Encrypted distribution schema with scheduled unlock windows and audit trail.',
+  pharma: {
+    name: 'Pharma Management',
+    subtitle: 'Batch-level medicine inventory supporting expiry alerts and POS billing.',
     tables: [
       {
-        id: 'centers',
-        name: 'exam_centers',
-        x: 6,
-        y: 16,
+        id: 'medicines',
+        name: 'medicines',
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
-          { name: 'code', type: 'VARCHAR(24)', key: 'UQ' },
-          { name: 'otp_enabled', type: 'BOOLEAN' }
+          { name: 'sku', type: 'VARCHAR(40)', key: 'UQ' },
+          { name: 'barcode', type: 'VARCHAR(64)', key: 'IDX' },
+          { name: 'reorder_level', type: 'INT' }
         ],
-        note: 'Verified institutional centers authorized to receive papers.'
+        note: 'Catalog entry linked to barcode scanning and low-stock threshold.'
       },
       {
-        id: 'papers',
-        name: 'question_papers',
-        x: 38,
-        y: 14,
+        id: 'batches',
+        name: 'batches',
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
-          { name: 'cipher_path', type: 'VARCHAR(255)' },
-          { name: 'unlock_at', type: 'DATETIME', key: 'IDX' },
-          { name: 'checksum', type: 'CHAR(64)' }
+          { name: 'medicine_id', type: 'BIGINT', key: 'FK' },
+          { name: 'expiry_date', type: 'DATE', key: 'IDX' },
+          { name: 'quantity', type: 'INT' }
         ],
-        note: 'AES-256 encrypted file stored outside public webroot with unlock time.'
+        note: 'Tracks stock per batch so expiry alerts stay exact.'
       },
       {
-        id: 'unlock_keys',
-        name: 'unlock_grants',
-        x: 70,
-        y: 16,
+        id: 'suppliers',
+        name: 'suppliers',
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
-          { name: 'paper_id', type: 'BIGINT', key: 'FK' },
-          { name: 'center_id', type: 'BIGINT', key: 'FK' },
-          { name: 'verified_at', type: 'DATETIME' }
+          { name: 'name', type: 'VARCHAR(120)' },
+          { name: 'contact', type: 'VARCHAR(60)' }
         ],
-        note: 'Links OTP-verified center session to eligible scheduled release.'
+        note: 'Procurement source records for supplier orders and history.'
       },
       {
-        id: 'audit_logs',
-        name: 'audit_logs',
-        x: 38,
-        y: 60,
+        id: 'sales',
+        name: 'sales',
         columns: [
           { name: 'id', type: 'BIGINT', key: 'PK' },
-          { name: 'paper_id', type: 'BIGINT', key: 'FK' },
-          { name: 'center_id', type: 'BIGINT', key: 'FK' },
-          { name: 'action', type: 'VARCHAR(40)' }
+          { name: 'batch_id', type: 'BIGINT', key: 'FK' },
+          { name: 'rx_path', type: 'VARCHAR(255)' },
+          { name: 'billed_at', type: 'TIMESTAMP' }
         ],
-        note: 'Append-only log tracking every unlock, denial, and download.'
+        note: 'POS invoice rows linking sold batch and optional prescription.'
       }
     ],
     relations: [
-      { from: 'centers', to: 'unlock_keys', label: '1 : N' },
-      { from: 'papers', to: 'unlock_keys', label: '1 : N' },
-      { from: 'papers', to: 'audit_logs', label: '1 : N' },
-      { from: 'centers', to: 'audit_logs', label: '1 : N' }
+      { from: 'medicines', to: 'batches', label: '1 : N' },
+      { from: 'batches', to: 'sales', label: '1 : N' },
+      { from: 'suppliers', to: 'batches', label: '1 : N' }
     ]
   }
 };
@@ -251,18 +224,19 @@ export const SAMPLE_API_ENDPOINTS = [
     }
   },
   {
-    id: 'qpds-locked',
+    id: 'pharma-expiring',
     method: 'GET',
-    path: '/api/v1/papers/EXAM-CS-301/download',
-    middleware: 'auth · otp.verified · unlock.window',
-    summary: 'Shows how QPDS denies premature download requests and records an audit event.',
+    path: '/api/v1/batches/expiring?days=30',
+    middleware: 'auth · role:pharmacist,admin',
+    summary: 'Shows near-expiry batch alert response format (local sample data).',
     requestBody: null,
-    status: '403 Forbidden',
+    status: '200 OK',
     response: {
       note: 'LOCAL SAMPLE DATA — not connected to a live server',
-      error: 'PAPER_LOCKED',
-      message: 'Server clock precedes scheduled unlock window.',
-      audit_logged: true
+      window_days: 30,
+      batches: [
+        { batch_code: 'SAMPLE-B01', medicine: 'Example Tablet', expires_in_days: 18 }
+      ]
     }
   }
 ];
@@ -303,7 +277,7 @@ export const CODE_SNIPPETS = [
     id: 'validation',
     title: 'Availability Guard',
     stack: 'PHP · Transactional SQL',
-    note: 'Representative pattern preventing overlapping room or seat reservations.',
+    note: 'Representative pattern preventing overlapping room reservations.',
     code: `DB::transaction(function () use ($roomId, $checkIn, $checkOut) {
     $conflict = Booking::query()
         ->where('room_id', $roomId)
@@ -315,20 +289,5 @@ export const CODE_SNIPPETS = [
 
     abort_if($conflict, 409, 'Room already reserved for selected dates.');
 });`
-  },
-  {
-    id: 'qpds',
-    title: 'Unlock Gate + Audit',
-    stack: 'Laravel · Security Pattern',
-    note: 'Representative server-clock unlock gate for confidential exam releases.',
-    code: `abort_if(now()->lt($paper->unlock_at), 403, 'Paper is locked.');
-abort_unless($request->session()->get('otp_verified') === true, 403, 'OTP required.');
-
-AuditLog::create([
-    'paper_id'  => $paper->id,
-    'center_id' => $request->user()->center_id,
-    'action'    => 'paper_unlocked',
-    'logged_at' => now(),
-]);`
   }
 ];

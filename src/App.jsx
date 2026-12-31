@@ -12,6 +12,11 @@ import Services from './components/Services/Services';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import CommandPalette from './components/UI/CommandPalette';
+import {
+  SvgMotionFilters,
+  SilkCurveDivider,
+  SilkPageVeil
+} from './components/UI/SignatureEffects';
 import { MagneticButton, LiquidHeart } from './components/UI/MotionPrimitives';
 import { useInView, useLocalStorageState } from './hooks/useMotion';
 
@@ -27,14 +32,10 @@ function App() {
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
-    if (reducedPref) {
-      document.documentElement.dataset.motion = 'reduced';
-    } else {
-      delete document.documentElement.dataset.motion;
-    }
+    if (reducedPref) document.documentElement.dataset.motion = 'reduced';
+    else delete document.documentElement.dataset.motion;
   }, [reducedPref]);
 
-  // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -56,7 +57,6 @@ function App() {
         setShowBackToTop((prev) => (prev === shouldShow ? prev : shouldShow));
       });
     };
-
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -78,87 +78,93 @@ function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(''), 2600);
   }, []);
 
-  const triggerPageSlide = useCallback(() => {
+  // 5. SILK PAGE veil sweep on section jumps (#9 Page Slide)
+  const triggerSilkSlide = useCallback(() => {
     if (document.documentElement.dataset.motion === 'reduced') return;
     setSweepKey((k) => k + 1);
     if (sweepTimerRef.current) window.clearTimeout(sweepTimerRef.current);
-    sweepTimerRef.current = window.setTimeout(() => setSweepKey(0), 680);
+    sweepTimerRef.current = window.setTimeout(() => setSweepKey(0), 760);
   }, []);
 
   const navigateToSection = useCallback((sectionId) => {
-    triggerPageSlide();
+    triggerSilkSlide();
     const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
-    }
-  }, [triggerPageSlide, reducedPref]);
+    if (el) el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
+  }, [triggerSilkSlide, reducedPref]);
 
   const openProjectCaseStudy = useCallback((project) => {
     const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
-    }
+    if (el) el.scrollIntoView({ behavior: reducedPref ? 'auto' : 'smooth', block: 'start' });
     setExternalProject(project);
   }, [reducedPref]);
 
   const handleCopyEmail = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText('lakumpuja@gmail.com');
-      showToast('Copied lakumpuja@gmail.com');
+      await navigator.clipboard.writeText('lakumpooja808@gmail.com');
+      showToast('Copied lakumpooja808@gmail.com');
     } catch {
-      showToast('Email: lakumpuja@gmail.com');
+      showToast('Email: lakumpooja808@gmail.com');
     }
   }, [showToast]);
 
   const scrollToTop = () => {
-    triggerPageSlide();
+    triggerSilkSlide();
     window.scrollTo({ top: 0, behavior: reducedPref ? 'auto' : 'smooth' });
   };
 
   return (
     <>
+      <SvgMotionFilters />
       <ScrollProgress />
-      {sweepKey > 0 && (
-        <div
-          key={sweepKey}
-          className="fx-route-wipe is-sweeping"
-          aria-hidden="true"
-        />
-      )}
+      <SilkPageVeil sweepKey={sweepKey} />
 
       <Navbar
-        onNavigate={triggerPageSlide}
+        onNavigate={triggerSilkSlide}
         onOpenCommandPalette={() => setCmdOpen(true)}
         reducedPref={reducedPref}
         onToggleMotion={() => setReducedPref((prev) => !prev)}
       />
 
       <main>
-        <Hero onNavigate={triggerPageSlide} />
+        <Hero onNavigate={triggerSilkSlide} />
 
         <StatsStrip />
+
+        <SilkCurveDivider tone="obsidian" />
 
         <Projects
           externalProject={externalProject}
           onClearExternalProject={() => setExternalProject(null)}
         />
 
+        <SilkCurveDivider tone="charcoal" />
+
         <LivingBlueprint onOpenProject={openProjectCaseStudy} />
+
+        <SilkCurveDivider tone="obsidian" />
 
         <About />
 
+        <SilkCurveDivider tone="charcoal" />
+
         <Process />
+
+        <SilkCurveDivider tone="obsidian" />
 
         <Experience />
 
+        <SilkCurveDivider tone="charcoal" />
+
         <Services />
 
-        {/* Testimonials Section */}
+        <SilkCurveDivider tone="obsidian" />
+
+        {/* Testimonials Band */}
         <section className="testimonials-section" ref={testimonialRef}>
           <div className={`container text-center reveal ${testimonialVisible ? 'active is-visible' : ''}`}>
             <div className="quote-icon" aria-hidden="true">“</div>
             <p className="quote-text">
-              Lakum Puja is an exceptional developer who truly understands software architecture and clean code. The CRM and Laravel systems delivered exceeded all expectations in speed, reliability, and security.
+              Puja Lakum is an exceptional developer who truly understands software architecture and clean code. The CRM and Laravel systems delivered exceeded all expectations in speed, reliability, and security.
             </p>
             <div className="quote-author" style={{ marginBottom: '1.8rem' }}>
               — PROJECT SUPERVISOR &amp; TECH LEAD
@@ -188,15 +194,14 @@ function App() {
         reducedMotion={reducedPref}
       />
 
-      {/* Lightweight toast confirmation for Command Palette copy */}
       <div
         className={`toast ${toastMsg ? 'show' : ''}`}
         role="status"
         aria-live="polite"
         style={{
-          background: 'var(--atelier-cloud)',
-          color: 'var(--atelier-black)',
-          border: '1px solid var(--atelier-bidwell)',
+          background: 'var(--mono-paper)',
+          color: 'var(--mono-obsidian)',
+          border: '1px solid var(--mono-silver)',
           zIndex: 100002
         }}
       >
@@ -204,7 +209,6 @@ function App() {
         <span className="toast-text">{toastMsg}</span>
       </div>
 
-      {/* Back to Top Button with Magnetic Pull */}
       <div
         style={{
           position: 'fixed',

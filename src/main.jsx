@@ -17,6 +17,12 @@ import './styles/animations.css'
 // Import Digital Atelier art direction & interactive studio styles
 import './styles/atelier.css'
 
+// Import Black Monochrome × Experimental Motion signature layer
+import './styles/monochrome.css'
+
+// Import Black × Steel Blue visual identity layer
+import './styles/steel.css'
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />

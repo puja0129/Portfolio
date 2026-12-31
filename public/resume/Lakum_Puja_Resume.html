@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lakum Puja - Resume</title>
+  <title>Puja Lakum - Resume</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --dark: #0f172a;
-      --gray: #475569;
-      --light: #f8fafc;
+      --ink: #080808;
+      --muted: #4a4a4a;
+      --border: #d8d8d8;
+      --paper: #f7f6f2;
     }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--dark);
-      background-color: var(--light);
+      color: var(--ink);
+      background-color: var(--paper);
       margin: 0;
       padding: 40px 20px;
       line-height: 1.6;
@@ -23,168 +23,189 @@
       max-width: 850px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 50px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 48px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
       border-radius: 8px;
+      border: 1px solid var(--border);
     }
     .header {
-      border-bottom: 2px solid var(--primary);
+      border-bottom: 2px solid var(--ink);
       padding-bottom: 20px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .name {
       font-size: 32px;
       font-weight: 800;
-      color: var(--dark);
+      color: var(--ink);
       margin: 0;
+      letter-spacing: 0.5px;
     }
     .title {
-      font-size: 18px;
-      color: var(--primary);
+      font-size: 16px;
+      color: var(--muted);
       font-weight: 600;
-      margin-top: 5px;
+      margin-top: 4px;
     }
     .contact-info {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
-      font-size: 14px;
-      color: var(--gray);
-      margin-top: 15px;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .contact-info a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
     }
     .section-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--primary);
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 5px;
-      margin-top: 30px;
-      margin-bottom: 15px;
+      letter-spacing: 2px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 14px;
     }
     .item {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .item-header {
       display: flex;
       justify-content: space-between;
-      font-weight: 700;
-    }
-    .item-sub {
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .skills-list {
-      display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
     }
-    .skill-badge {
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 13px;
+    .item-sub {
+      color: var(--muted);
       font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .skill-group {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .skill-group strong {
+      color: var(--ink);
     }
     .print-btn {
       position: fixed;
       top: 20px;
       right: 20px;
-      background: var(--primary);
-      color: #fff;
+      background: var(--ink);
+      color: #f2f0eb;
       border: none;
       padding: 10px 20px;
       border-radius: 20px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    li {
+      margin-bottom: 4px;
     }
     @media print {
       .print-btn { display: none; }
       body { padding: 0; background: #fff; }
-      .resume-container { box-shadow: none; padding: 0; }
+      .resume-container { box-shadow: none; border: none; padding: 0; }
     }
   </style>
 </head>
 <body>
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  
+
   <div class="resume-container">
     <div class="header">
-      <h1 class="name">LAKUM PUJA</h1>
-      <div class="title">Full Stack PHP & Laravel Developer</div>
+      <h1 class="name">PUJA LAKUM</h1>
+      <div class="title">Full Stack Developer — PHP · Laravel · MySQL</div>
       <div class="contact-info">
-        <span>Email: lakumpuja@gmail.com</span> |
-        <span>Location: Gujarat, India</span> |
-        <span>GitHub: github.com/puja0129</span> |
-        <span>LinkedIn: linkedin.com/in/puja-lakum-2ab619283/</span>
+        <a href="mailto:lakumpooja808@gmail.com">lakumpooja808@gmail.com</a> |
+        <span>Ahmedabad, Gujarat, India</span> |
+        <a href="https://github.com/puja0129">github.com/puja0129</a> |
+        <a href="https://www.linkedin.com/in/puja-lakum">linkedin.com/in/puja-lakum</a>
       </div>
     </div>
 
     <div class="section-title">Professional Summary</div>
-    <p>Dedicated and results-driven Full Stack PHP & Laravel Developer with solid academic foundations in Computer Applications (MCA & BCA). Experienced in building robust web applications, CRM systems, RESTful APIs, database architectures, and integrating modern AI services into PHP workflows.</p>
+    <p style="font-size: 14px; margin: 0;">PHP and Laravel Developer focused on backend engineering and web application development. Hands-on experience with PHP, Laravel, MySQL, REST APIs, HTML, CSS, JavaScript, and MVC architecture across CRM systems, eCommerce platforms, booking systems, hotel management solutions, and business web applications. Open to full-time, freelance, and project-based opportunities as a PHP Developer, Laravel Developer, Full Stack Developer, or Backend Developer.</p>
 
-    <div class="section-title">Technical Skills</div>
-    <div class="skills-list">
-      <span class="skill-badge">PHP 8+</span>
-      <span class="skill-badge">Laravel</span>
-      <span class="skill-badge">JavaScript (ES6+)</span>
-      <span class="skill-badge">HTML5 & CSS3</span>
-      <span class="skill-badge">Bootstrap</span>
-      <span class="skill-badge">Node.js</span>
-      <span class="skill-badge">MySQL</span>
-      <span class="skill-badge">MongoDB</span>
-      <span class="skill-badge">Java</span>
-      <span class="skill-badge">Python</span>
-      <span class="skill-badge">Git & GitHub</span>
-      <span class="skill-badge">REST API Design</span>
-      <span class="skill-badge">Postman</span>
-      <span class="skill-badge">XAMPP</span>
-      <span class="skill-badge">Cursor AI</span>
-    </div>
+    <div class="section-title">Professional Experience</div>
 
-    <div class="section-title">Experience</div>
     <div class="item">
       <div class="item-header">
-        <span>PHP Developer Intern</span>
-        <span>2024 - Present</span>
+        <span>Full Stack Developer — Vortex Aziel (Freelance)</span>
+        <span>August 2026 – Present</span>
       </div>
-      <div class="item-sub">Software Development Company</div>
+      <div class="item-sub">Ahmedabad, Gujarat, India</div>
       <ul>
-        <li>Developed dynamic web applications and custom CRM modules using PHP and Laravel.</li>
-        <li>Architected RESTful APIs for mobile and front-end integration with Postman testing.</li>
-        <li>Implemented secure user authentication, role-based permissions, and database queries in MySQL.</li>
-        <li>Integrated AI tools and APIs to enhance application automation and user experience.</li>
+        <li>Built and customized web applications using PHP, Laravel, MySQL, HTML, CSS, JavaScript, and Bootstrap.</li>
+        <li>Developed REST APIs, authentication systems, admin panels, CRUD modules, and database-driven features.</li>
+        <li>Worked on eCommerce, CRM, business management, and custom web application projects.</li>
+        <li>Fixed bugs, optimized functionality, improved responsiveness, and delivered client-focused solutions.</li>
+        <li>Managed projects independently from requirements analysis through testing, debugging, and deployment.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span>Junior PHP Developer — Vibe Tech Labs</span>
+        <span>February 2026 – July 2026</span>
+      </div>
+      <div class="item-sub">Ahmedabad, Gujarat, India</div>
+      <ul>
+        <li>Worked on eCommerce platforms, CRM systems, admin dashboards, supplier management systems, and quotation modules.</li>
+        <li>Developed product management and business automation features, integrated new features, and resolved bugs.</li>
+        <li>Implemented form validation, managed database relationships, and improved responsive layouts and usability.</li>
+        <li>Gained practical experience with Laravel 12, MVC architecture, MySQL, Git, API integration, and debugging.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span>PHP Developer — Vibe Tech Labs</span>
+        <span>August 2025 – January 2026</span>
+      </div>
+      <div class="item-sub">Ahmedabad, Gujarat, India</div>
+      <ul>
+        <li>Developed and enhanced CRM modules including lead management, quotation generation, PDF reports, authentication, and database management.</li>
+        <li>Worked on Hotel Management System features including payment modules, booking management, checkout improvements, currency localization, and responsive UI.</li>
+        <li>Fixed bugs, optimized SQL queries, and improved application performance and reliability.</li>
       </ul>
     </div>
 
     <div class="section-title">Education</div>
     <div class="item">
       <div class="item-header">
-        <span>Master of Computer Applications (MCA)</span>
-        <span>Pursuing (2025 - 2027)</span>
+        <span>Master of Computer Applications (MCA) — Information Technology</span>
+        <span>July 2025 – May 2027 (Ongoing)</span>
       </div>
-      <div class="item-sub">Computer Science & Information Technology</div>
+      <div class="item-sub">Gujarat Technological University (GTU)</div>
     </div>
     <div class="item">
       <div class="item-header">
-        <span>Bachelor of Computer Applications (BCA)</span>
-        <span>Completed</span>
+        <span>Bachelor of Computer Applications (BCA) — Information Technology</span>
+        <span>June 2022 – April 2025</span>
       </div>
-      <div class="item-sub">Computer Science & Information Technology</div>
+      <div class="item-sub">Smt. S. J. Varmora B.B.A./B.C.A. Mahila College, Wadhwan City</div>
     </div>
 
-    <div class="section-title">Featured Projects</div>
-    <ul>
-      <li><strong>CRM System:</strong> Full-featured customer pipeline and analytics system built with PHP & Laravel.</li>
-      <li><strong>Hotel Management System:</strong> Reservation calendar, guest billing, and inventory tracking platform.</li>
-      <li><strong>Pharmacy Management System:</strong> POS billing, barcode scanning, and medicine stock expiration alerts.</li>
-      <li><strong>E-Commerce Portal:</strong> Responsive storefront with shopping cart, checkout, and order tracking.</li>
-      <li><strong>Question Paper Distribution System:</strong> Encrypted scheduled exam paper release platform.</li>
-    </ul>
+    <div class="section-title">Technical Skills</div>
+    <div class="skill-group"><strong>Backend Development:</strong> PHP, Laravel, MVC Architecture, CRUD Operations, Authentication, REST APIs, Backend Application Development</div>
+    <div class="skill-group"><strong>Database &amp; Data Management:</strong> MySQL, Database Design, Database Relationships, SQL Query Optimization</div>
+    <div class="skill-group"><strong>Frontend &amp; Web Development:</strong> HTML, CSS, JavaScript, Bootstrap, Responsive Web Design</div>
+    <div class="skill-group"><strong>Business Applications:</strong> CRM Systems, eCommerce Applications, Admin Dashboards, Supplier Management, Quotation Modules, Hotel Management Systems, Business Automation</div>
+    <div class="skill-group"><strong>SEO &amp; Technical Optimization:</strong> Website Auditing, Technical SEO, SEO Audit Tools</div>
+    <div class="skill-group"><strong>AI &amp; Productivity:</strong> Artificial Intelligence (AI), ChatGPT, AI for Coding, AI Automation</div>
   </div>
 </body>
 </html>

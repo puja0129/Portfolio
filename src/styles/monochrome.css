@@ -1,0 +1,932 @@
+/* ==========================================================================
+   BLACK MONOCHROME × EXPERIMENTAL MOTION
+   Exact Palette:
+     #080808 Obsidian Black   | #141414 Deep Charcoal | #222222 Graphite
+     #777777 Smoke Grey       | #BDBDBD Silver        | #F2F0EB Paper White
+     #FFFFFF Pure White
+   ========================================================================== */
+
+:root {
+  --mono-obsidian: #080808;
+  --mono-charcoal: #141414;
+  --mono-graphite: #222222;
+  --mono-smoke: #777777;
+  --mono-silver: #BDBDBD;
+  --mono-paper: #F2F0EB;
+  --mono-white: #FFFFFF;
+
+  /* Map existing tokens cleanly onto Black Monochrome */
+  --atelier-black: #080808;
+  --atelier-orchid: #141414;
+  --atelier-urban: #222222;
+  --atelier-heritage: #777777;
+  --atelier-shady: #777777;
+  --atelier-bidwell: #BDBDBD;
+  --atelier-cloud: #F2F0EB;
+
+  --bg-primary: #080808;
+  --bg-secondary: #141414;
+  --bg-card: #141414;
+  --bg-card-hover: #222222;
+  --bg-dark-accent: #141414;
+  --bg-dark-card: #080808;
+  --bg-white: #FFFFFF;
+
+  --text-main: #F2F0EB;
+  --text-muted: #BDBDBD;
+  --text-light: #F2F0EB;
+  --text-light-muted: #BDBDBD;
+
+  --accent-olive: #F2F0EB;
+  --accent-gold: #BDBDBD;
+  --accent-terracotta: #F2F0EB;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-dark-subtle: rgba(255, 255, 255, 0.16);
+
+  --shape-olive: rgba(255, 255, 255, 0.03);
+  --shape-sage: rgba(189, 189, 189, 0.06);
+  --shape-gold: rgba(242, 240, 235, 0.04);
+  --shape-border: rgba(255, 255, 255, 0.09);
+}
+
+html,
+body {
+  background-color: var(--mono-obsidian);
+  color: var(--mono-paper);
+}
+
+/* Monochrome fine film grain */
+body::after {
+  opacity: 0.04;
+}
+
+::selection {
+  background: var(--mono-white);
+  color: var(--mono-obsidian);
+}
+
+/* Buttons — crisp black & paper inversion */
+.btn-dark {
+  background: var(--mono-paper);
+  color: var(--mono-obsidian);
+  border-color: var(--mono-paper);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.btn-dark:hover {
+  background: var(--mono-white);
+  border-color: var(--mono-white);
+  color: var(--mono-obsidian);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--mono-paper);
+  border-color: rgba(242, 240, 235, 0.34);
+}
+
+.btn-outline-dark:hover {
+  background: var(--mono-paper);
+  color: var(--mono-obsidian);
+  border-color: var(--mono-paper);
+}
+
+/* LIQUID GLASS — selectively applied to Navbar, Featured overlays & Cmd Palette */
+.navbar.scrolled {
+  background: rgba(12, 12, 12, 0.64);
+  -webkit-backdrop-filter: blur(20px) saturate(1.08);
+  backdrop-filter: blur(20px) saturate(1.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.liquid-glass-chip {
+  background: rgba(20, 20, 20, 0.58);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.48);
+  color: var(--mono-paper);
+}
+
+.cmd-dialog {
+  background: rgba(20, 20, 20, 0.82);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 34px 86px rgba(0, 0, 0, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   2. PAPER BURN — Monochrome charred dissolve (zero orange flames)
+   -------------------------------------------------------------------------- */
+.sig-paper-burn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.sig-burn-sheet {
+  position: absolute;
+  inset: -14%;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 46% 54% 49% 51% / 52% 44% 56% 48%;
+  background: radial-gradient(circle at 46% 48%, transparent 0%, #080808 22%, #222222 52%, #BDBDBD 78%, #F2F0EB 100%);
+  filter: url(#mono-paper-burn-filter);
+  opacity: 0.96;
+  transform: scale(1.02);
+}
+
+.sig-burn-edge {
+  position: absolute;
+  inset: -18%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 44% 56% 51% 49% / 48% 42% 58% 52%;
+  box-shadow:
+    inset 0 0 0 6px #FFFFFF,
+    inset 0 0 28px 10px #777777,
+    0 0 24px 4px rgba(242, 240, 235, 0.5);
+  filter: url(#mono-paper-burn-filter);
+  transform: scale(0.08);
+}
+
+.sig-paper-burn.is-burned .sig-burn-sheet {
+  animation: sig-burn-dissolve 1.35s var(--ease-curtain) forwards;
+}
+
+.sig-paper-burn.is-burned .sig-burn-edge {
+  animation: sig-burn-ring 1.25s var(--ease-curtain) forwards;
+}
+
+@keyframes sig-burn-dissolve {
+  0% {
+    opacity: 0.98;
+    transform: scale(0.95);
+    filter: url(#mono-paper-burn-filter) brightness(0.9);
+  }
+  45% {
+    opacity: 0.92;
+    transform: scale(1.85);
+    filter: url(#mono-paper-burn-filter) brightness(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+    filter: url(#mono-paper-burn-filter) brightness(1);
+  }
+}
+
+@keyframes sig-burn-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.06) rotate(0deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65) rotate(14deg);
+  }
+}
+
+.sig-micro-replay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 12, 12, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--mono-paper);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.sig-micro-replay:hover {
+  background: var(--mono-paper);
+  color: var(--mono-obsidian);
+}
+
+/* --------------------------------------------------------------------------
+   3. SUNSET SCROLL — Grayscale twilight progression & horizon silhouettes
+   -------------------------------------------------------------------------- */
+.sig-sunset-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sig-sunset-halo {
+  position: absolute;
+  left: 50%;
+  top: calc(16% + var(--sunset-p, 0.2) * 34%);
+  width: 92vw;
+  max-width: 1180px;
+  height: 540px;
+  transform: translate(-50%, -40%) scale(calc(1 + var(--sunset-p, 0) * 0.14));
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(242, 240, 235, calc(0.14 - var(--sunset-p, 0) * 0.08)) 0%,
+    rgba(119, 119, 119, 0.07) 38%,
+    transparent 72%
+  );
+  will-change: transform;
+}
+
+.sig-sunset-rays {
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.32 - var(--sunset-p, 0) * 0.18);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 45%,
+    rgba(8, 8, 8, 0.8) 100%
+  );
+}
+
+.sig-sunset-ridge {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  border-radius: 50% 50% 0 0;
+  will-change: transform;
+}
+
+.sig-sunset-ridge.ridge-back {
+  bottom: -140px;
+  height: 280px;
+  background: rgba(34, 34, 34, 0.55);
+  transform: translate3d(0, calc(var(--sunset-p, 0) * -44px), 0);
+}
+
+.sig-sunset-ridge.ridge-mid {
+  bottom: -165px;
+  height: 250px;
+  background: rgba(20, 20, 20, 0.85);
+  transform: translate3d(calc(var(--sunset-p, 0) * 18px), calc(var(--sunset-p, 0) * -28px), 0);
+}
+
+.sig-sunset-ridge.ridge-front {
+  bottom: -180px;
+  height: 230px;
+  background: #080808;
+  transform: translate3d(0, calc(var(--sunset-p, 0) * -14px), 0);
+}
+
+.sig-sunset-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.3), transparent 28%, rgba(8, 8, 8, 0.92));
+}
+
+/* --------------------------------------------------------------------------
+   4. GLASS SHUTTER — 5 translucent frosted blades
+   -------------------------------------------------------------------------- */
+.sig-glass-shutter {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.sig-shutter-blades {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  pointer-events: none;
+}
+
+.sig-glass-shutter.is-horizontal .sig-shutter-blades {
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.sig-glass-shutter.is-vertical .sig-shutter-blades {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.sig-shutter-blade {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 34, 34, 0.92) 0%,
+    rgba(119, 119, 119, 0.32) 50%,
+    rgba(12, 12, 12, 0.96) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 0.82s var(--ease-curtain) calc(var(--blade-idx, 0) * 65ms), opacity 0.5s ease calc(var(--blade-idx, 0) * 65ms + 0.35s);
+}
+
+.sig-glass-shutter.is-vertical .sig-shutter-blade {
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  transform-origin: top center;
+  transform: scaleY(1);
+}
+
+.sig-glass-shutter.is-horizontal.is-open .sig-shutter-blade {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.sig-glass-shutter.is-vertical.is-open .sig-shutter-blade {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. SILK PAGE — Fluid curved SVG dividers & veil
+   -------------------------------------------------------------------------- */
+.sig-silk-divider {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  margin-top: -1px;
+}
+
+.sig-silk-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sig-silk-divider.is-flipped {
+  transform: scaleY(-1);
+}
+
+.sig-silk-divider.is-charcoal {
+  background: #080808;
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-back {
+  fill: rgba(255, 255, 255, 0.05);
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-front {
+  fill: #141414;
+}
+
+.sig-silk-divider.is-obsidian {
+  background: #141414;
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-back {
+  fill: rgba(255, 255, 255, 0.045);
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-front {
+  fill: #080808;
+}
+
+.sig-silk-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate3d(-110%, 0, 0);
+  animation: sig-silk-sweep 0.72s var(--ease-curtain) forwards;
+}
+
+.sig-silk-veil svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes sig-silk-sweep {
+  0% { transform: translate3d(-105%, 0, 0); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translate3d(105%, 0, 0); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   6. FLASHLIGHT MODE — Cursor radial mask revealing hidden text & grid
+   -------------------------------------------------------------------------- */
+.sig-flashlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--fl-op, 0);
+  transition: opacity 0.4s ease;
+  -webkit-mask-image: radial-gradient(circle 250px at var(--fl-x, 50%) var(--fl-y, 50%), #000 0%, rgba(0, 0, 0, 0.55) 42%, transparent 100%);
+  mask-image: radial-gradient(circle 250px at var(--fl-x, 50%) var(--fl-y, 50%), #000 0%, rgba(0, 0, 0, 0.55) 42%, transparent 100%);
+}
+
+.sig-flashlight-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 235, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 235, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.sig-flashlight-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 6rem 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(242, 240, 235, 0.16);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. PARTICLE TEXT — Accessible HTML fallback + crisp canvas particle overlay
+   -------------------------------------------------------------------------- */
+.sig-particle-text {
+  position: relative;
+  display: inline-block;
+  line-height: 0.92;
+  padding-right: 0.12em;
+}
+
+.sig-particle-fallback {
+  display: inline-block;
+  transition: opacity 0.5s ease;
+}
+
+.sig-particle-text.has-canvas .sig-particle-fallback {
+  opacity: 0.18;
+}
+
+.sig-particle-canvas {
+  position: absolute;
+  inset: -10% -8%;
+  width: 116%;
+  height: 120%;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* --------------------------------------------------------------------------
+   8. POND RIPPLE — Concentric expanding monochrome rings on click
+   -------------------------------------------------------------------------- */
+.sig-pond-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.sig-ripple-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.sig-ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(189, 189, 189, 0.08) 45%, transparent 70%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  animation: sig-pond-expand 0.95s var(--ease-editorial) forwards;
+}
+
+@keyframes sig-pond-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. PORTAL ZOOM — Expanding monochrome aperture on project launch
+   -------------------------------------------------------------------------- */
+.sig-portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sig-portal-ring {
+  position: fixed;
+  left: var(--portal-x, 50%);
+  top: var(--portal-y, 50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: radial-gradient(circle, transparent 42%, rgba(242, 240, 235, 0.24) 68%, rgba(8, 8, 8, 0.9) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  animation: sig-portal-open 0.56s var(--ease-curtain) forwards;
+}
+
+@keyframes sig-portal-open {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(36);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. INK REVEAL — Spreading monochrome ink mask
+   -------------------------------------------------------------------------- */
+.sig-ink-reveal {
+  clip-path: circle(0% at 14% 50%);
+  opacity: 0.001;
+  transition:
+    clip-path 1.05s var(--ease-editorial) var(--ink-delay, 0ms),
+    opacity 0.55s ease var(--ink-delay, 0ms);
+}
+
+.sig-ink-reveal.is-inked {
+  clip-path: circle(155% at 50% 50%);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Asymmetric 7-Project Editorial Gallery Override
+   -------------------------------------------------------------------------- */
+.exhibit-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.exhibit-card-wrap.span-12 { grid-column: span 12; }
+.exhibit-card-wrap.span-8 { grid-column: span 8; }
+.exhibit-card-wrap.span-7 { grid-column: span 7; }
+.exhibit-card-wrap.span-6 { grid-column: span 6; }
+.exhibit-card-wrap.span-5 { grid-column: span 5; }
+.exhibit-card-wrap.span-4 { grid-column: span 4; }
+
+.exhibit-card-wrap.span-12 .project-thumb,
+.exhibit-card-wrap.span-8 .project-thumb,
+.exhibit-card-wrap.span-7 .project-thumb {
+  height: 300px;
+}
+
+.exhibit-card-wrap.span-12 .project-card-inner-flex {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  height: 100%;
+}
+
+.exhibit-card-wrap.span-12 .project-thumb {
+  height: 100%;
+  min-height: 340px;
+}
+
+.exhibit-effect-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 74px;
+  z-index: 6;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.exhibit-pending-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(189, 189, 189, 0.45);
+  color: var(--mono-silver);
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  width: fit-content;
+}
+
+/* Monochrome Hero image polish */
+.arch-frame .fx-skeleton-img {
+  filter: grayscale(100%) contrast(1.12) brightness(0.86);
+}
+
+.hero-portrait-stage:hover .arch-frame .fx-skeleton-img {
+  filter: grayscale(100%) contrast(1.06) brightness(0.96);
+}
+
+.arch-decor-frame .fx-skeleton-img {
+  filter: grayscale(100%) contrast(1.1) brightness(0.85);
+}
+
+.hero {
+  background: var(--mono-obsidian);
+}
+
+.projects,
+.about,
+.experience,
+.contact,
+.footer {
+  background: var(--mono-obsidian);
+}
+
+.blueprint-section,
+.process,
+.services,
+.stats-strip,
+.testimonials-section {
+  background: var(--mono-charcoal);
+}
+
+.project-card.fx-spotlight-card,
+.service-card.fx-spotlight-card,
+.tools-box.fx-spotlight-card,
+.timeline-box.fx-spotlight-card,
+.process-step.fx-spotlight-card,
+.contact-cta-card {
+  background: var(--mono-charcoal);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.project-card.fx-spotlight-card:hover,
+.service-card.fx-spotlight-card:hover {
+  background: var(--mono-graphite);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.fx-filter-tabs,
+.fx-toggle-squash,
+.fx-search-expand {
+  background: var(--mono-charcoal);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.fx-tab-pill-glider,
+.fx-toggle-thumb {
+  background: var(--mono-paper);
+}
+
+.fx-filter-tab.is-active,
+.fx-toggle-option.is-active {
+  color: var(--mono-obsidian);
+}
+
+.fx-spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 65%
+  );
+}
+
+.fx-spotlight-border {
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.48),
+    transparent 70%
+  );
+}
+
+.hero-name-sweep {
+  background: linear-gradient(112deg, #FFFFFF 16%, #BDBDBD 38%, #777777 50%, #F2F0EB 66%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 1024px) {
+  .exhibit-card-wrap.span-12,
+  .exhibit-card-wrap.span-8,
+  .exhibit-card-wrap.span-7,
+  .exhibit-card-wrap.span-6,
+  .exhibit-card-wrap.span-5,
+  .exhibit-card-wrap.span-4 {
+    grid-column: span 6;
+  }
+  .exhibit-card-wrap.span-12 .project-card-inner-flex {
+    grid-template-columns: 1fr;
+  }
+  .exhibit-card-wrap.span-12 .project-thumb {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .exhibit-card-wrap.span-12,
+  .exhibit-card-wrap.span-8,
+  .exhibit-card-wrap.span-7,
+  .exhibit-card-wrap.span-6,
+  .exhibit-card-wrap.span-5,
+  .exhibit-card-wrap.span-4 {
+    grid-column: span 12;
+  }
+  .sig-silk-divider {
+    height: 36px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PART 15 — Editorial About Expertise, Availability & 6 Skill Categories
+   -------------------------------------------------------------------------- */
+.about-availability-card {
+  margin-top: 0.4rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 12px;
+  background: var(--mono-charcoal);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-expertise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.about-expertise-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--mono-paper);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-expertise-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.about-exp-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mono-paper);
+  flex-shrink: 0;
+  margin-top: 0.48rem;
+}
+
+.skills-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.skill-cat-card.fx-spotlight-card {
+  background: var(--mono-charcoal);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  height: 100%;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.35s var(--ease-editorial);
+}
+
+.skill-cat-card.fx-spotlight-card:hover {
+  background: var(--mono-graphite);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-4px);
+}
+
+.skill-cat-inner {
+  padding: 1.65rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.skill-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skill-cat-num {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--mono-smoke);
+  font-weight: 600;
+}
+
+.skill-cat-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--mono-paper);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.skill-pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (max-width: 1024px) {
+  .skills-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced-motion safety for ALL 10 signature effects */
+@media (prefers-reduced-motion: reduce) {
+  .sig-burn-sheet,
+  .sig-burn-edge,
+  .sig-shutter-blades,
+  .sig-flashlight-layer,
+  .sig-silk-veil,
+  .sig-portal-overlay,
+  .sig-ripple-layer {
+    display: none !important;
+  }
+  .sig-ink-reveal {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .sig-particle-fallback {
+    opacity: 1 !important;
+  }
+  .sig-particle-canvas {
+    display: none !important;
+  }
+  .sig-sunset-halo,
+  .sig-sunset-ridge {
+    transform: none !important;
+  }
+}
+
+html[data-motion='reduced'] .sig-burn-sheet,
+html[data-motion='reduced'] .sig-burn-edge,
+html[data-motion='reduced'] .sig-shutter-blades,
+html[data-motion='reduced'] .sig-flashlight-layer,
+html[data-motion='reduced'] .sig-silk-veil,
+html[data-motion='reduced'] .sig-portal-overlay,
+html[data-motion='reduced'] .sig-ripple-layer {
+  display: none !important;
+}
+
+html[data-motion='reduced'] .sig-ink-reveal {
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+
+html[data-motion='reduced'] .sig-particle-fallback {
+  opacity: 1 !important;
+}
+
+html[data-motion='reduced'] .sig-particle-canvas {
+  display: none !important;
+}

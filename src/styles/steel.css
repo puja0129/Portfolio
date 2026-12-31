@@ -1,0 +1,1090 @@
+/* ==========================================================================
+   BLACK × STEEL BLUE — ARCHITECTURAL EDITORIAL COLOR SYSTEM
+   Exact Palette:
+     #0A0E14 Obsidian Black   | #202F40 Deep Steel     | #496781 Steel Blue
+     #A9C0D4 Ice Blue         | #E8EEF4 Soft White
+   ========================================================================== */
+
+:root {
+  --st-obsidian: #0A0E14;
+  --st-deep: #202F40;
+  --st-steel: #496781;
+  --st-ice: #A9C0D4;
+  --st-white: #E8EEF4;
+
+  /* Remap all existing tokens cleanly to Black × Steel Blue */
+  --mono-obsidian: #0A0E14;
+  --mono-charcoal: #202F40;
+  --mono-graphite: #283A4E;
+  --mono-smoke: #8DA2B5;
+  --mono-silver: #A9C0D4;
+  --mono-paper: #E8EEF4;
+  --mono-white: #E8EEF4;
+
+  --atelier-black: #0A0E14;
+  --atelier-orchid: #202F40;
+  --atelier-urban: #496781;
+  --atelier-heritage: #496781;
+  --atelier-shady: #8DA2B5;
+  --atelier-bidwell: #A9C0D4;
+  --atelier-cloud: #E8EEF4;
+
+  --bg-primary: #0A0E14;
+  --bg-secondary: #202F40;
+  --bg-card: #202F40;
+  --bg-card-hover: #283A4E;
+  --bg-dark-accent: #202F40;
+  --bg-dark-card: #0A0E14;
+
+  --text-main: #E8EEF4;
+  --text-muted: #A9C0D4;
+  --text-light: #E8EEF4;
+  --text-light-muted: #A9C0D4;
+
+  --accent-olive: #A9C0D4;
+  --accent-gold: #496781;
+  --accent-terracotta: #A9C0D4;
+
+  --border-subtle: rgba(169, 192, 212, 0.16);
+  --border-dark-subtle: rgba(169, 192, 212, 0.22);
+
+  --shape-olive: rgba(73, 103, 129, 0.14);
+  --shape-sage: rgba(169, 192, 212, 0.08);
+  --shape-gold: rgba(32, 47, 64, 0.42);
+  --shape-border: rgba(169, 192, 212, 0.18);
+
+  --shadow-elevated: 0 28px 60px rgba(4, 7, 11, 0.58), 0 0 0 1px rgba(169, 192, 212, 0.08);
+  --shadow-card-hover: 0 30px 66px rgba(4, 7, 11, 0.65), 0 0 28px rgba(73, 103, 129, 0.24);
+}
+
+html,
+body {
+  background-color: var(--st-obsidian);
+  color: var(--st-white);
+}
+
+::selection {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--st-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--st-steel), var(--st-ice));
+  border-radius: 4px;
+}
+
+/* Global accessible focus ring in Ice Blue */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--st-ice);
+  outline-offset: 3px;
+}
+
+/* Scroll progress bar — restrained steel-blue gradient */
+#scroll-progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--st-steel), var(--st-ice), var(--st-white));
+  box-shadow: 0 0 10px rgba(169, 192, 212, 0.45);
+}
+
+/* Primary & Outline Buttons */
+.btn-dark {
+  background: linear-gradient(135deg, var(--st-ice) 0%, #C6D8E8 100%);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+  box-shadow: 0 10px 26px rgba(73, 103, 129, 0.34);
+}
+
+.btn-dark:hover {
+  background: linear-gradient(135deg, #E8EEF4 0%, var(--st-ice) 100%);
+  border-color: var(--st-white);
+  color: var(--st-obsidian);
+  box-shadow: 0 14px 34px rgba(169, 192, 212, 0.32);
+}
+
+.btn-outline-dark {
+  background: rgba(32, 47, 64, 0.36);
+  color: var(--st-white);
+  border-color: rgba(169, 192, 212, 0.32);
+}
+
+.btn-outline-dark:hover {
+  background: var(--st-steel);
+  border-color: var(--st-ice);
+  color: var(--st-white);
+  box-shadow: 0 8px 24px rgba(73, 103, 129, 0.32);
+}
+
+/* Navbar — Liquid Glass Steel */
+.navbar.scrolled {
+  background: rgba(10, 14, 20, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  backdrop-filter: blur(20px) saturate(1.1);
+  border-bottom: 1px solid rgba(169, 192, 212, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 244, 0.08),
+    0 12px 34px rgba(4, 7, 11, 0.58);
+}
+
+.logo-symbol {
+  background: linear-gradient(135deg, var(--st-steel), var(--st-deep));
+  color: var(--st-white);
+  border: 1px solid rgba(169, 192, 212, 0.48);
+  font-weight: 800;
+}
+
+.nav-link {
+  color: var(--st-ice);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--st-white);
+}
+
+.fx-tab-glide-bar {
+  background: linear-gradient(90deg, var(--st-steel), var(--st-ice));
+  height: 2px;
+  box-shadow: 0 0 12px rgba(169, 192, 212, 0.55);
+}
+
+.nav-cmd-btn {
+  background: rgba(32, 47, 64, 0.65);
+  border-color: rgba(169, 192, 212, 0.24);
+  color: var(--st-ice);
+}
+
+.nav-cmd-btn:hover {
+  border-color: var(--st-ice);
+  color: var(--st-white);
+  background: rgba(73, 103, 129, 0.42);
+}
+
+.nav-motion-btn {
+  background: rgba(32, 47, 64, 0.65);
+  border-color: rgba(169, 192, 212, 0.24);
+  color: var(--st-ice);
+}
+
+.nav-motion-btn.is-reduced {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+/* Progress / Copy / Hold states */
+.fx-progress-btn.is-success,
+.fx-copy-btn.is-copied,
+.fx-hold-btn.is-done {
+  background: var(--st-ice) !important;
+  border-color: var(--st-ice) !important;
+  color: var(--st-obsidian) !important;
+}
+
+.fx-progress-btn.is-error {
+  background: var(--st-deep) !important;
+  border-color: var(--st-ice) !important;
+  color: var(--st-white) !important;
+}
+
+.fx-copy-btn {
+  background: rgba(32, 47, 64, 0.72);
+  border-color: rgba(169, 192, 212, 0.3);
+  color: var(--st-white);
+}
+
+.fx-copy-btn:hover {
+  background: var(--st-steel);
+  border-color: var(--st-ice);
+  color: var(--st-white);
+}
+
+.fx-hold-btn {
+  background: rgba(10, 14, 20, 0.65);
+  border-color: rgba(169, 192, 212, 0.34);
+  color: var(--st-ice);
+}
+
+.fx-hold-fill {
+  background: linear-gradient(90deg, rgba(73, 103, 129, 0.55), rgba(169, 192, 212, 0.58));
+}
+
+.form-control {
+  background: rgba(10, 14, 20, 0.85);
+  border-color: rgba(169, 192, 212, 0.22);
+  color: var(--st-white);
+}
+
+.form-control::placeholder {
+  color: #7E93A6;
+}
+
+.form-control:focus {
+  border-color: var(--st-ice);
+  box-shadow: 0 0 0 3px rgba(169, 192, 212, 0.16);
+}
+
+.form-control.is-invalid {
+  border-color: var(--st-ice);
+  box-shadow: 0 0 0 3px rgba(169, 192, 212, 0.24);
+}
+
+.form-error {
+  color: var(--st-ice);
+}
+
+.fx-draft-notice {
+  background: rgba(10, 14, 20, 0.86);
+  border-color: rgba(169, 192, 212, 0.28);
+  color: var(--st-white);
+}
+
+/* --------------------------------------------------------------------------
+   HERO — Cinematic Black × Steel Blue Lighting & Animated Blue Light Trails
+   -------------------------------------------------------------------------- */
+.hero {
+  background: var(--st-obsidian);
+}
+
+.hero-ambient-glow {
+  background:
+    radial-gradient(ellipse 48% 44% at 78% 36%, rgba(73, 103, 129, 0.34), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 18% 72%, rgba(32, 47, 64, 0.52), transparent 72%),
+    radial-gradient(ellipse 30% 26% at 54% 16%, rgba(169, 192, 212, 0.12), transparent 72%);
+}
+
+/* Animated Steel-Blue Light Trails (GPU transform only) */
+.hero-light-trails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-trail {
+  position: absolute;
+  height: 1px;
+  width: 46vw;
+  max-width: 620px;
+  background: linear-gradient(90deg, transparent, rgba(73, 103, 129, 0.55) 35%, rgba(169, 192, 212, 0.85) 75%, transparent);
+  opacity: 0.55;
+  transform: translate3d(-110%, 0, 0);
+  animation: st-trail-glide 11s var(--ease-editorial) infinite;
+}
+
+.hero-trail.trail-top {
+  top: 22%;
+  left: 0;
+  animation-duration: 12s;
+}
+
+.hero-trail.trail-mid {
+  top: 64%;
+  left: 0;
+  width: 38vw;
+  animation-duration: 15s;
+  animation-delay: -5s;
+  opacity: 0.38;
+}
+
+.hero-trail.trail-bottom {
+  bottom: 14%;
+  left: 0;
+  width: 52vw;
+  animation-duration: 18s;
+  animation-delay: -9s;
+  opacity: 0.32;
+}
+
+@keyframes st-trail-glide {
+  0% { transform: translate3d(-105%, 0, 0); opacity: 0; }
+  15% { opacity: 0.6; }
+  80% { opacity: 0.45; }
+  100% { transform: translate3d(260%, 0, 0); opacity: 0; }
+}
+
+.sig-sunset-halo {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(73, 103, 129, calc(0.26 - var(--sunset-p, 0) * 0.14)) 0%,
+    rgba(169, 192, 212, 0.06) 44%,
+    transparent 74%
+  );
+}
+
+.sig-sunset-ridge.ridge-back {
+  background: rgba(32, 47, 64, 0.55);
+}
+.sig-sunset-ridge.ridge-mid {
+  background: rgba(20, 30, 42, 0.82);
+}
+.sig-sunset-ridge.ridge-front {
+  background: var(--st-obsidian);
+}
+
+.sig-flashlight-grid {
+  background-image:
+    linear-gradient(to right, rgba(169, 192, 212, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 103, 129, 0.18) 1px, transparent 1px);
+}
+
+.sig-flashlight-words {
+  color: rgba(169, 192, 212, 0.1);
+}
+
+.hero-status-pill {
+  border-color: rgba(169, 192, 212, 0.38);
+  color: var(--st-white);
+  background: rgba(32, 47, 64, 0.56);
+}
+
+.hero-status-dot {
+  background: var(--st-ice);
+  box-shadow: 0 0 0 0 rgba(169, 192, 212, 0.72);
+}
+
+@keyframes fx-atelier-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(169, 192, 212, 0.72); }
+  70% { box-shadow: 0 0 0 8px rgba(169, 192, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(169, 192, 212, 0); }
+}
+
+.atelier-monogram-frame {
+  stroke: rgba(169, 192, 212, 0.5);
+}
+
+.atelier-monogram-stroke {
+  stroke: var(--st-ice);
+}
+
+.hero-greeting {
+  color: var(--st-ice);
+  font-family: var(--font-code);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hero-name {
+  color: var(--st-white);
+}
+
+.hero-name-sweep {
+  background: linear-gradient(
+    112deg,
+    #E8EEF4 18%,
+    #A9C0D4 44%,
+    #496781 60%,
+    #E8EEF4 80%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-editorial-rule {
+  background: linear-gradient(90deg, var(--st-ice), var(--st-steel) 60%, transparent);
+  height: 1.5px;
+}
+
+.fx-drawn-underline-path {
+  stroke: var(--st-ice);
+  stroke-width: 2.6;
+}
+
+.typing-text {
+  color: var(--st-ice);
+}
+
+/* Layered 3D Steel-Lit Hero Composition */
+.hero-3d-composition {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem;
+}
+
+.hero-violet-orb {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(73, 103, 129, 0.48) 0%, rgba(32, 47, 64, 0.24) 54%, transparent 76%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, calc((var(--hero-p, 0.5) - 0.5) * -30px), 0);
+}
+
+.hero-prism-frame {
+  position: absolute;
+  border-radius: 214px 214px 18px 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-prism-frame.is-back {
+  inset: -6px 10px 18px -12px;
+  border: 1px solid rgba(73, 103, 129, 0.65);
+  transform: rotate(-4deg);
+}
+
+.hero-prism-frame.is-front {
+  inset: 14px -10px -6px 14px;
+  border: 1px solid rgba(169, 192, 212, 0.42);
+  transform: rotate(3deg);
+}
+
+.hero-portrait-stage {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(155deg, rgba(73, 103, 129, 0.24), rgba(32, 47, 64, 0.65));
+  border-color: rgba(169, 192, 212, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 244, 0.16),
+    0 24px 56px rgba(4, 7, 11, 0.62);
+}
+
+.hero-portrait-stage::before {
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(169, 192, 212, 0.22),
+    rgba(73, 103, 129, 0.12) 48%,
+    transparent 70%
+  );
+}
+
+.arch-frame {
+  border-color: rgba(169, 192, 212, 0.3);
+  background: var(--st-deep);
+}
+
+.arch-frame .fx-skeleton-img {
+  filter: saturate(0.55) contrast(1.06) brightness(0.92);
+}
+
+.hero-portrait-stage:hover .arch-frame .fx-skeleton-img {
+  filter: saturate(0.92) contrast(1.04) brightness(0.98);
+}
+
+.hero-floating-chip {
+  position: absolute;
+  bottom: 22px;
+  left: -26px;
+  z-index: 6;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--st-ice);
+  border: 1px solid rgba(169, 192, 212, 0.42);
+  background: rgba(10, 14, 20, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 26px rgba(4, 7, 11, 0.55);
+}
+
+.circle-badge {
+  background: rgba(32, 47, 64, 0.72);
+  border-color: rgba(169, 192, 212, 0.36);
+}
+
+.badge-center-icon {
+  color: var(--st-ice);
+}
+
+.hero-scroll-line::after {
+  background: var(--st-ice);
+}
+
+/* --------------------------------------------------------------------------
+   STATS STRIP — Deep Steel Elevated Band (No excessive bright blue block)
+   -------------------------------------------------------------------------- */
+.stats-strip {
+  background: linear-gradient(180deg, #172331 0%, var(--st-deep) 100%);
+  border-top: 1px solid rgba(169, 192, 212, 0.24);
+  border-bottom: 1px solid rgba(73, 103, 129, 0.42);
+  padding: 2.9rem 0;
+}
+
+.stats-number {
+  background: linear-gradient(120deg, var(--st-white), var(--st-ice));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stats-label {
+  color: var(--st-ice);
+}
+
+.stats-strip-item {
+  border-right-color: rgba(169, 192, 212, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   SILK DIVIDERS matching #0A0E14 <-> #202F40
+   -------------------------------------------------------------------------- */
+.sig-silk-divider.is-obsidian {
+  background: var(--st-deep);
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-back {
+  fill: rgba(73, 103, 129, 0.26);
+}
+.sig-silk-divider.is-obsidian .sig-silk-wave-front {
+  fill: var(--st-obsidian);
+}
+
+.sig-silk-divider.is-charcoal {
+  background: var(--st-obsidian);
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-back {
+  fill: rgba(73, 103, 129, 0.2);
+}
+.sig-silk-divider.is-charcoal .sig-silk-wave-front {
+  fill: var(--st-deep);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEADERS & INDICATORS
+   -------------------------------------------------------------------------- */
+.fx-indicator-num {
+  color: var(--st-ice);
+}
+
+.fx-indicator-rule {
+  background: linear-gradient(90deg, var(--st-ice), var(--st-steel));
+}
+
+.section-title .font-serif {
+  color: var(--st-ice);
+}
+
+/* --------------------------------------------------------------------------
+   PROJECT EXHIBITION — Layered Depth, Reflections & Restrained Blue Glow
+   -------------------------------------------------------------------------- */
+.projects {
+  background: var(--st-obsidian);
+}
+
+.fx-filter-tabs,
+.fx-toggle-squash,
+.fx-search-expand {
+  background: var(--st-deep);
+  border-color: rgba(169, 192, 212, 0.2);
+}
+
+.fx-tab-pill-glider,
+.fx-toggle-thumb {
+  background: var(--st-ice);
+  box-shadow: 0 6px 18px rgba(73, 103, 129, 0.42);
+}
+
+.fx-filter-tab,
+.fx-toggle-option {
+  color: var(--st-ice);
+}
+
+.fx-filter-tab.is-active,
+.fx-filter-tab.is-active:hover,
+.fx-toggle-option.is-active {
+  color: var(--st-obsidian);
+}
+
+.project-card.fx-spotlight-card {
+  background: linear-gradient(160deg, #233346 0%, var(--st-deep) 58%, #15202D 100%);
+  border-color: rgba(169, 192, 212, 0.16);
+  box-shadow: inset 0 1px 0 rgba(232, 238, 244, 0.1), 0 18px 40px rgba(4, 7, 11, 0.45);
+}
+
+/* Subtle glass reflection sheen across card corner */
+.project-card.fx-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(232, 238, 244, 0.08) 0%, transparent 36%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.project-card.fx-spotlight-card:hover {
+  border-color: rgba(169, 192, 212, 0.62);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card-accent-bar {
+  background: linear-gradient(90deg, var(--st-steel), var(--st-ice), var(--st-white));
+}
+
+.fx-spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(169, 192, 212, 0.16),
+    rgba(73, 103, 129, 0.08) 45%,
+    transparent 68%
+  );
+}
+
+.fx-spotlight-border {
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(169, 192, 212, 0.72),
+    transparent 70%
+  );
+}
+
+.project-card-num {
+  color: rgba(169, 192, 212, 0.88);
+}
+
+.project-card .project-arrow-btn {
+  background: rgba(10, 14, 20, 0.86);
+  border-color: rgba(169, 192, 212, 0.35);
+  color: var(--st-white);
+}
+
+.project-card:hover .project-arrow-btn {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+.project-card:hover .project-logo-badge {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+.project-desc {
+  color: #C7D4E0;
+}
+
+.tech-tag {
+  background: rgba(10, 14, 20, 0.56);
+  border-color: rgba(169, 192, 212, 0.24);
+  color: var(--st-ice);
+}
+
+.project-card:hover .tech-tag {
+  border-color: rgba(169, 192, 212, 0.52);
+  color: var(--st-white);
+}
+
+.exhibit-pending-pill {
+  border-color: rgba(169, 192, 212, 0.45);
+  color: var(--st-ice);
+}
+
+/* Paper Burn edge — Ice Blue → Steel Blue dissolve */
+.sig-burn-edge {
+  box-shadow:
+    inset 0 0 0 5px #A9C0D4,
+    inset 0 0 26px 10px #496781,
+    0 0 28px 6px rgba(169, 192, 212, 0.42);
+}
+
+.sig-burn-sheet {
+  background: radial-gradient(circle at 46% 48%, transparent 0%, #0A0E14 22%, #202F40 52%, #496781 78%, #A9C0D4 100%);
+}
+
+/* Portal Zoom — Steel Blue expanding aperture */
+.sig-portal-ring {
+  background: radial-gradient(circle, transparent 40%, rgba(73, 103, 129, 0.42) 68%, rgba(10, 14, 20, 0.9) 100%);
+  border: 2px solid var(--st-ice);
+  box-shadow: 0 0 40px rgba(73, 103, 129, 0.55);
+}
+
+.fx-carousel-progress-fill {
+  background: linear-gradient(90deg, var(--st-steel), var(--st-ice));
+}
+
+.fx-carousel-dot.is-active {
+  background: var(--st-ice);
+}
+
+.fx-nav-circle-btn {
+  background: var(--st-deep);
+  border-color: rgba(169, 192, 212, 0.28);
+  color: var(--st-white);
+}
+
+.fx-nav-circle-btn:hover:not(:disabled) {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+/* Liquid Heart — Ice Blue wave fill */
+.fx-liquid-heart {
+  background: rgba(10, 14, 20, 0.62);
+  border-color: rgba(169, 192, 212, 0.3);
+  color: var(--st-ice);
+}
+
+.fx-liquid-heart:hover {
+  border-color: var(--st-ice);
+  color: var(--st-white);
+}
+
+.fx-liquid-heart.is-liked {
+  border-color: var(--st-ice);
+  background: rgba(73, 103, 129, 0.36);
+  color: var(--st-white);
+}
+
+.fx-heart-liquid,
+.fx-heart-droplets span {
+  fill: var(--st-ice);
+  background: var(--st-ice);
+}
+
+.sig-ripple-ring {
+  background: radial-gradient(circle, rgba(169, 192, 212, 0.2) 0%, rgba(73, 103, 129, 0.14) 45%, transparent 70%);
+  border-color: rgba(169, 192, 212, 0.55);
+}
+
+/* Case Study Modal */
+.fx-modal-backdrop {
+  background: rgba(10, 14, 20, 0.84);
+}
+
+.fx-modal-panel {
+  background: linear-gradient(165deg, #223244 0%, var(--st-deep) 55%, #162230 100%);
+  border-color: rgba(169, 192, 212, 0.24);
+  color: var(--st-white);
+}
+
+.cs-tab-btn.is-active {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+.cs-card,
+.cs-arch-layer,
+.cs-code-box {
+  background: rgba(10, 14, 20, 0.62);
+  border-color: rgba(169, 192, 212, 0.18);
+}
+
+.cs-code-header {
+  background: rgba(73, 103, 129, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   LIVING CODE BLUEPRINT — Steel resting edges, Ice Blue active signals
+   -------------------------------------------------------------------------- */
+.blueprint-section {
+  background: var(--st-deep);
+}
+
+.bp-frame {
+  background: rgba(10, 14, 20, 0.66);
+  border-color: rgba(169, 192, 212, 0.2);
+}
+
+.bp-note-badge {
+  border-color: rgba(169, 192, 212, 0.36);
+  color: var(--st-ice);
+}
+
+.bp-node-btn.is-active {
+  background: rgba(73, 103, 129, 0.32);
+  border-color: var(--st-ice);
+  color: var(--st-white);
+}
+
+.bp-node-btn.is-project.is-active {
+  background: rgba(169, 192, 212, 0.16);
+  border-color: var(--st-ice);
+  color: var(--st-white);
+}
+
+.bp-edge {
+  stroke: rgba(73, 103, 129, 0.42);
+}
+
+.bp-edge.is-highlighted {
+  stroke: var(--st-ice);
+  stroke-width: 2.3;
+}
+
+.bp-edge.is-violet {
+  stroke: var(--st-white);
+  stroke-width: 2.2;
+}
+
+.bp-signal-dot {
+  fill: var(--st-ice);
+  filter: drop-shadow(0 0 6px rgba(169, 192, 212, 0.9));
+}
+
+.bp-signal-dot.is-violet {
+  fill: var(--st-white);
+  filter: drop-shadow(0 0 6px rgba(232, 238, 244, 0.9));
+}
+
+.er-table-card.is-selected {
+  border-color: var(--st-ice);
+}
+
+.er-table-card.is-related {
+  border-color: var(--st-steel);
+}
+
+.api-method {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+}
+
+/* --------------------------------------------------------------------------
+   ABOUT, PROCESS, EXPERIENCE & SERVICES
+   -------------------------------------------------------------------------- */
+.about {
+  background: var(--st-obsidian);
+}
+
+.tools-box.fx-spotlight-card,
+.skill-cat-card.fx-spotlight-card {
+  background: linear-gradient(160deg, #233346 0%, var(--st-deep) 100%);
+  border-color: rgba(169, 192, 212, 0.16);
+}
+
+.skill-cat-card.fx-spotlight-card:hover {
+  background: linear-gradient(160deg, #2A3D53 0%, var(--st-deep) 100%);
+  border-color: rgba(169, 192, 212, 0.55);
+}
+
+.about-availability-card {
+  background: linear-gradient(135deg, var(--st-deep), rgba(73, 103, 129, 0.28));
+  border: 1px solid rgba(169, 192, 212, 0.28);
+  border-left: 3px solid var(--st-ice);
+  color: var(--st-white);
+}
+
+.about-availability-card .cs-card-label {
+  color: var(--st-ice);
+}
+
+.about-availability-card p {
+  color: var(--st-white) !important;
+  font-weight: 500;
+}
+
+.about-exp-bullet {
+  background: var(--st-ice);
+}
+
+.skill-cat-num {
+  color: var(--st-ice);
+}
+
+.arch-decor-frame {
+  border-color: rgba(169, 192, 212, 0.34);
+  background: var(--st-deep);
+}
+
+.arch-decor-frame .fx-skeleton-img {
+  filter: saturate(0.55) contrast(1.06);
+}
+
+.process {
+  background: var(--st-deep);
+}
+
+.process-connector-fill {
+  stroke: var(--st-ice);
+}
+
+.process-step.fx-spotlight-card {
+  background: rgba(10, 14, 20, 0.62);
+  border-color: rgba(169, 192, 212, 0.16);
+}
+
+.process-timeline-wrap.is-visible .process-step.fx-spotlight-card:hover {
+  background: rgba(73, 103, 129, 0.28);
+  border-color: var(--st-ice);
+}
+
+.process-num {
+  color: var(--st-ice);
+}
+
+.process-step:hover .process-step-dot {
+  background: var(--st-ice);
+  border-color: var(--st-ice);
+}
+
+.experience {
+  background: var(--st-obsidian);
+}
+
+.timeline-box.fx-spotlight-card {
+  background: linear-gradient(165deg, #223244 0%, var(--st-deep) 100%);
+  border-color: rgba(169, 192, 212, 0.16);
+}
+
+.timeline-rail-fill {
+  background: linear-gradient(180deg, var(--st-ice), var(--st-steel));
+}
+
+.timeline-item::before {
+  background: var(--st-obsidian);
+  border-color: var(--st-ice);
+  box-shadow: 0 0 0 4px rgba(73, 103, 129, 0.3);
+}
+
+.timeline-item:hover::before {
+  background: var(--st-ice);
+}
+
+.timeline-date {
+  color: var(--st-ice);
+}
+
+.tl-expand-btn {
+  background: rgba(10, 14, 20, 0.56);
+  border-color: rgba(169, 192, 212, 0.26);
+  color: var(--st-ice);
+}
+
+.tl-expand-btn:hover {
+  border-color: var(--st-ice);
+  color: var(--st-white);
+  background: rgba(73, 103, 129, 0.32);
+}
+
+.services {
+  background: var(--st-deep);
+}
+
+.service-card.fx-spotlight-card {
+  background: rgba(10, 14, 20, 0.62);
+  border-color: rgba(169, 192, 212, 0.16);
+}
+
+.service-card.fx-spotlight-card:hover {
+  background: rgba(73, 103, 129, 0.28);
+  border-color: rgba(169, 192, 212, 0.62);
+}
+
+.service-card-index {
+  color: var(--st-ice);
+}
+
+.service-card:hover .service-card-footer {
+  color: var(--st-ice);
+}
+
+/* --------------------------------------------------------------------------
+   TESTIMONIALS, CONTACT CLOSING, COMMAND PALETTE & FOOTER
+   -------------------------------------------------------------------------- */
+.testimonials-section {
+  background:
+    radial-gradient(ellipse 54% 62% at 50% 50%, rgba(73, 103, 129, 0.24), transparent 72%),
+    var(--st-obsidian);
+  border-top-color: rgba(169, 192, 212, 0.14);
+  border-bottom-color: rgba(169, 192, 212, 0.14);
+}
+
+.quote-icon {
+  color: var(--st-ice);
+}
+
+.testimonials-section .fx-liquid-heart.is-liked {
+  border-color: var(--st-ice);
+  background: rgba(73, 103, 129, 0.34);
+  color: var(--st-white);
+}
+
+.testimonials-section .fx-liquid-heart.is-liked .fx-heart-liquid,
+.testimonials-section .fx-liquid-heart.is-liked .fx-heart-droplets span {
+  fill: var(--st-ice);
+  background: var(--st-ice);
+}
+
+.contact {
+  background:
+    radial-gradient(ellipse 54% 48% at 18% 52%, rgba(73, 103, 129, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 38% at 86% 24%, rgba(32, 47, 64, 0.45), transparent 70%),
+    var(--st-obsidian);
+}
+
+.contact-cta-card {
+  background: linear-gradient(155deg, rgba(32, 47, 64, 0.9), rgba(16, 23, 33, 0.92));
+  border-color: rgba(169, 192, 212, 0.22);
+  box-shadow: 0 30px 72px rgba(4, 7, 11, 0.62);
+}
+
+.cmd-dialog {
+  background: rgba(20, 30, 42, 0.88);
+  border-color: rgba(169, 192, 212, 0.28);
+}
+
+.cmd-item.is-active,
+.cmd-item:hover {
+  background: rgba(73, 103, 129, 0.34);
+  color: var(--st-white);
+}
+
+.cmd-input-row {
+  border-bottom-color: rgba(169, 192, 212, 0.18);
+}
+
+#back-to-top {
+  background: var(--st-ice);
+  color: var(--st-obsidian);
+  border-color: var(--st-ice);
+}
+
+.footer {
+  background: var(--st-obsidian);
+  border-top-color: rgba(169, 192, 212, 0.16);
+}
+
+@media (max-width: 768px) {
+  .hero-floating-chip {
+    left: 10px;
+    bottom: 12px;
+  }
+  .hero-prism-frame.is-back,
+  .hero-prism-frame.is-front {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-sweep {
+    -webkit-text-fill-color: var(--st-white);
+    background: none;
+  }
+  .hero-light-trails,
+  .bp-signal-dot {
+    display: none;
+  }
+}
+
+html[data-motion='reduced'] .hero-name-sweep {
+  -webkit-text-fill-color: var(--st-white);
+  background: none;
+}
+
+html[data-motion='reduced'] .hero-light-trails,
+html[data-motion='reduced'] .bp-signal-dot {
+  display: none;
+}

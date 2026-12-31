@@ -27,7 +27,7 @@ const buildMailtoHref = (data) => {
   const body = encodeURIComponent(
     `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
   );
-  return `mailto:lakumpuja@gmail.com?subject=${subject}&body=${body}`;
+  return `mailto:lakumpooja808@gmail.com?subject=${subject}&body=${body}`;
 };
 
 const Navbar = ({ onNavigate, onOpenCommandPalette, reducedPref, onToggleMotion }) => {
@@ -229,7 +229,7 @@ const Navbar = ({ onNavigate, onOpenCommandPalette, reducedPref, onToggleMotion 
       return;
     }
 
-    const formatted = `To: lakumpuja@gmail.com\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
+    const formatted = `To: lakumpooja808@gmail.com\nSubject: ${formData.subject}\nFrom: ${formData.name} <${formData.email}>\n\n${formData.message}`;
     setSubmitState('loading');
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -260,7 +260,7 @@ const Navbar = ({ onNavigate, onOpenCommandPalette, reducedPref, onToggleMotion 
             }}
           >
             <span className="logo-symbol">PL</span>
-            <span>LAKUM PUJA</span>
+            <span>PUJA LAKUM</span>
           </a>
 
           <nav aria-label="Primary navigation" className="nav-menu-desktop-wrap" ref={navListRef}>
@@ -376,10 +376,10 @@ const Navbar = ({ onNavigate, onOpenCommandPalette, reducedPref, onToggleMotion 
             Get in Touch
           </h3>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.65rem', marginBottom: '1rem', fontSize: '0.88rem', color: 'var(--atelier-bidwell)' }}>
-            <a href="mailto:lakumpuja@gmail.com" className="fx-drawn-link" style={{ color: 'var(--atelier-cloud)', fontWeight: 600 }}>
-              lakumpuja@gmail.com
+            <a href="mailto:lakumpooja808@gmail.com" className="fx-drawn-link" style={{ color: 'var(--atelier-cloud)', fontWeight: 600 }}>
+              lakumpooja808@gmail.com
             </a>
-            <CopyButton text="lakumpuja@gmail.com" label="Copy" copiedLabel="Copied" />
+            <CopyButton text="lakumpooja808@gmail.com" label="Copy" copiedLabel="Copied" />
           </div>
 
           <form id="header-contact-form" noValidate onSubmit={handleSubmit}>

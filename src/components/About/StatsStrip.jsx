@@ -1,11 +1,11 @@
 import React from 'react';
 import { useInView } from '../../hooks/useMotion';
 
-const STATS_ITEMS = [
-  { value: '15+', label: 'Projects Completed' },
-  { value: '12+', label: 'Tech Stack Mastered' },
-  { value: '1+', label: 'PHP Developer Intern' },
-  { value: '100+', label: 'Academic Excellence' }
+const PROFILE_HIGHLIGHTS = [
+  { value: '3 Roles', label: 'Aug 2025 – Present' },
+  { value: 'MCA · IT', label: 'GTU (2025 – 2027)' },
+  { value: 'PHP · Laravel', label: 'Core Backend Stack' },
+  { value: 'Available', label: 'Full-Time & Freelance' }
 ];
 
 const StatsStrip = () => {
@@ -15,16 +15,18 @@ const StatsStrip = () => {
     <div
       ref={stripRef}
       className={`stats-strip ${isVisible ? 'is-visible' : ''}`}
+      aria-label="Verified profile summary"
     >
       <div className="container stats-strip-grid">
-        {STATS_ITEMS.map((item, idx) => (
+        {PROFILE_HIGHLIGHTS.map((item, idx) => (
           <div
             key={item.label}
             className="stats-strip-item"
             style={{ '--stat-idx': idx }}
           >
-            {/* Figures preserved verbatim without synthetic count-up animations */}
-            <span className="stats-number">{item.value}</span>
+            <span className="stats-number" style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.4rem)' }}>
+              {item.value}
+            </span>
             <span className="stats-label">{item.label}</span>
           </div>
         ))}

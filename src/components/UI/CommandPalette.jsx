@@ -17,7 +17,7 @@ const CommandPalette = ({
 
   const allCommands = useMemo(() => {
     const navCmds = [
-      { id: 'nav-hero', group: 'Navigate', label: 'Hero — The Digital Atelier', hint: '#hero', icon: 'fas fa-compass', action: () => onNavigate('hero') },
+      { id: 'nav-hero', group: 'Navigate', label: 'Hero — Puja Lakum', hint: '#hero', icon: 'fas fa-compass', action: () => onNavigate('hero') },
       { id: 'nav-projects', group: 'Navigate', label: 'Project Exhibition', hint: '#projects', icon: 'fas fa-layer-group', action: () => onNavigate('projects') },
       { id: 'nav-blueprint', group: 'Navigate', label: 'Living Code Blueprint', hint: '#blueprint', icon: 'fas fa-project-diagram', action: () => onNavigate('blueprint') },
       { id: 'nav-about', group: 'Navigate', label: 'About & Tech Stack', hint: '#about', icon: 'fas fa-user', action: () => onNavigate('about') },
@@ -38,7 +38,7 @@ const CommandPalette = ({
     }));
 
     const quickCmds = [
-      { id: 'act-email', group: 'Quick Actions', label: 'Copy Email Address', hint: 'lakumpuja@gmail.com', icon: 'far fa-copy', action: onCopyEmail },
+      { id: 'act-email', group: 'Quick Actions', label: 'Copy Email Address', hint: 'lakumpooja808@gmail.com', icon: 'far fa-copy', action: onCopyEmail },
       {
         id: 'act-resume',
         group: 'Quick Actions',

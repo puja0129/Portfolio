@@ -12,21 +12,30 @@ import {
   SectionIndicator
 } from '../UI/MotionPrimitives';
 import {
+  PaperBurnFrame,
+  GlassShutter,
+  InkReveal,
+  PondRippleSurface,
+  PortalZoomOverlay,
+  FlashlightLayer
+} from '../UI/SignatureEffects';
+import {
   useInView,
   useSlidingIndicator,
   captureTriggerOrigin
 } from '../../hooks/useMotion';
 
 const FILTER_OPTIONS = [
-  { key: 'all', label: 'All Projects' },
-  { key: 'laravel', label: 'PHP & Laravel' },
-  { key: 'web-apps', label: 'Web Apps' },
-  { key: 'systems', label: 'Management Systems' }
+  { key: 'all', label: 'All (7)' },
+  { key: 'ai-saas', label: 'AI & SaaS' },
+  { key: 'enterprise', label: 'Enterprise' },
+  { key: 'systems', label: 'Systems' },
+  { key: 'web-apps', label: 'Web & Travel' }
 ];
 
 const VIEW_OPTIONS = [
-  { value: 'showcase', label: 'Showcase', icon: 'fas fa-layer-group' },
-  { value: 'grid', label: 'Grid', icon: 'fas fa-th-large' }
+  { value: 'exhibition', label: 'Exhibition', icon: 'fas fa-th-large' },
+  { value: 'carousel', label: 'Carousel', icon: 'fas fa-layer-group' }
 ];
 
 const CASE_STUDY_TABS = [
@@ -48,7 +57,7 @@ function getPerView() {
 
 const Projects = ({ externalProject, onClearExternalProject }) => {
   const [filter, setFilter] = useState('all');
-  const [viewMode, setViewMode] = useState('showcase');
+  const [viewMode, setViewMode] = useState('exhibition');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [perView, setPerView] = useState(getPerView);
@@ -56,19 +65,21 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Origin-Aware Case-Study Explorer Modal
+  // Origin-Aware Modal + 9. PORTAL ZOOM transition state
   const [selectedProject, setSelectedProject] = useState(null);
   const [studyTab, setStudyTab] = useState('overview');
   const [modalOrigin, setModalOrigin] = useState({ x: '50%', y: '50%' });
+  const [portalState, setPortalState] = useState({ active: false, x: '50%', y: '50%', key: 0 });
   const [slideDir, setSlideDir] = useState('');
   const [modalAnimKey, setModalAnimKey] = useState(0);
   const modalTriggerRef = useRef(null);
   const modalCloseRef = useRef(null);
+  const portalTimerRef = useRef(null);
 
-  // Genuine GitHub API metadata (Skeleton Handoff #12)
+  // Live GitHub metadata (#12 Skeleton Handoff) for verified repos
   const [ghState, setGhState] = useState({ status: 'idle', data: null });
 
-  const [sectionRef, isVisible] = useInView({ threshold: 0.08 });
+  const [sectionRef, isVisible] = useInView({ threshold: 0.06 });
   const viewportRef = useRef(null);
   const searchInputRef = useRef(null);
   const dragRef = useRef({ active: false, pointerId: null, startX: 0, deltaX: 0, moved: false });
@@ -76,7 +87,12 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
 
   const { containerRef: tabsRef, registerItem: registerTab, indicator: tabIndicator } = useSlidingIndicator(filter, [viewMode]);
 
-  // Open Case Study when triggered from Command Palette or Living Code Blueprint
+  useEffect(() => {
+    return () => {
+      if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     if (!externalProject) return;
     setModalOrigin({ x: '50%', y: '40%' });
@@ -101,6 +117,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
       if (!q) return true;
       const haystack = [
         project.title,
+        project.categoryLabel,
         project.description,
         ...(project.tech || []),
         ...(project.features || [])
@@ -130,9 +147,8 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
   const handleSearchToggle = () => {
     setSearchOpen((prev) => {
       const next = !prev;
-      if (next) {
-        window.setTimeout(() => searchInputRef.current?.focus(), 140);
-      } else {
+      if (next) window.setTimeout(() => searchInputRef.current?.focus(), 140);
+      else {
         setSearchQuery('');
         resetCarouselToStart();
       }
@@ -151,15 +167,12 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
     }
   };
 
-  const goToIndex = useCallback(
-    (idx) => {
-      setActiveIndex(Math.max(0, Math.min(maxIndex, idx)));
-    },
-    [maxIndex]
-  );
+  const goToIndex = useCallback((idx) => {
+    setActiveIndex(Math.max(0, Math.min(maxIndex, idx)));
+  }, [maxIndex]);
 
   const handleCarouselKeyDown = (e) => {
-    if (viewMode !== 'showcase') return;
+    if (viewMode !== 'carousel') return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       goToIndex(activeIndex + 1);
@@ -175,23 +188,12 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
     }
   };
 
-  // Unified Pointer Drag / Touch Swipe
   const onPointerDown = (e) => {
-    if (viewMode !== 'showcase' || maxIndex === 0) return;
+    if (viewMode !== 'carousel' || maxIndex === 0) return;
     if (e.target.closest('button, a, input')) return;
-    dragRef.current = {
-      active: true,
-      pointerId: e.pointerId,
-      startX: e.clientX,
-      deltaX: 0,
-      moved: false
-    };
+    dragRef.current = { active: true, pointerId: e.pointerId, startX: e.clientX, deltaX: 0, moved: false };
     setIsDragging(true);
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignore synthetic events
-    }
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ }
   };
 
   const onPointerMove = (e) => {
@@ -210,36 +212,36 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
     dragRef.current.active = false;
     dragRef.current.pointerId = null;
     setIsDragging(false);
-
     if (e && pointerId != null) {
-      try {
-        e.currentTarget.releasePointerCapture(pointerId);
-      } catch {
-        // Ignore if released
-      }
+      try { e.currentTarget.releasePointerCapture(pointerId); } catch { /* ignore */ }
     }
-
     if (deltaX <= -58 && activeIndex < maxIndex) goToIndex(activeIndex + 1);
     else if (deltaX >= 58 && activeIndex > 0) goToIndex(activeIndex - 1);
     setDragOffset(0);
-
     if (moved) {
       suppressClickRef.current = true;
-      window.setTimeout(() => {
-        suppressClickRef.current = false;
-      }, 60);
+      window.setTimeout(() => { suppressClickRef.current = false; }, 60);
     }
   };
 
+  // Launch modal with 9. PORTAL ZOOM aperture for featured project transition
   const openModal = (project, e) => {
     if (suppressClickRef.current) return;
-    if (e) {
-      modalTriggerRef.current = e.currentTarget;
-      setModalOrigin(captureTriggerOrigin(e));
-    }
+    const origin = e ? captureTriggerOrigin(e) : { x: '50%', y: '50%' };
+    if (e) modalTriggerRef.current = e.currentTarget;
+    setModalOrigin(origin);
     setSlideDir('');
     setStudyTab('overview');
     setModalAnimKey((k) => k + 1);
+
+    if (project.signatureEffect === 'portal' && document.documentElement.dataset.motion !== 'reduced') {
+      setPortalState((prev) => ({ active: true, x: origin.x, y: origin.y, key: prev.key + 1 }));
+      if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
+      portalTimerRef.current = window.setTimeout(() => {
+        setPortalState((prev) => ({ ...prev, active: false }));
+      }, 580);
+    }
+
     setSelectedProject(project);
   };
 
@@ -251,19 +253,16 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
     }
   }, []);
 
-  const stepModalProject = useCallback(
-    (direction) => {
-      if (!selectedProject || filteredProjects.length < 2) return;
-      const currentIdx = filteredProjects.findIndex((p) => p.id === selectedProject.id);
-      if (currentIdx === -1) return;
-      const nextIdx = (currentIdx + direction + filteredProjects.length) % filteredProjects.length;
-      setSlideDir(direction > 0 ? 'next' : 'prev');
-      setStudyTab('overview');
-      setModalAnimKey((k) => k + 1);
-      setSelectedProject(filteredProjects[nextIdx]);
-    },
-    [selectedProject, filteredProjects]
-  );
+  const stepModalProject = useCallback((direction) => {
+    if (!selectedProject || filteredProjects.length < 2) return;
+    const currentIdx = filteredProjects.findIndex((p) => p.id === selectedProject.id);
+    if (currentIdx === -1) return;
+    const nextIdx = (currentIdx + direction + filteredProjects.length) % filteredProjects.length;
+    setSlideDir(direction > 0 ? 'next' : 'prev');
+    setStudyTab('overview');
+    setModalAnimKey((k) => k + 1);
+    setSelectedProject(filteredProjects[nextIdx]);
+  }, [selectedProject, filteredProjects]);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -278,20 +277,17 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
 
     document.addEventListener('keydown', onKeyDown);
     if (modalCloseRef.current) modalCloseRef.current.focus();
-
     return () => {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [selectedProject, closeModal, stepModalProject]);
 
-  // Genuine GitHub API lookup for live repo metadata (#12 Skeleton Handoff)
   useEffect(() => {
     if (!selectedProject?.repoSlug) {
       setGhState({ status: 'idle', data: null });
       return undefined;
     }
-
     const controller = new AbortController();
     setGhState({ status: 'loading', data: null });
 
@@ -318,9 +314,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
         }
       })
       .catch(() => {
-        if (!controller.signal.aborted) {
-          setGhState({ status: 'unavailable', data: null });
-        }
+        if (!controller.signal.aborted) setGhState({ status: 'unavailable', data: null });
       });
 
     return () => controller.abort();
@@ -331,95 +325,136 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
   const visibleEnd = Math.min(filteredProjects.length, activeIndex + perView);
   const trackTransform = `translate3d(calc(-${activeIndex} * ((100% + ${CAROUSEL_GAP_PX}px) / ${perView}) + ${dragOffset}px), 0, 0)`;
 
+  const renderThumbWithSignatureEffect = (project) => {
+    const img = (
+      <SkeletonImage
+        src={project.image}
+        alt={`${project.title} conceptual preview`}
+        curtain={project.signatureEffect === 'curtain'}
+        revealed={isVisible}
+      />
+    );
+
+    if (project.signatureEffect === 'paper-burn') {
+      return <PaperBurnFrame revealed={isVisible} replayable>{img}</PaperBurnFrame>;
+    }
+    if (project.signatureEffect === 'shutter') {
+      return <GlassShutter revealed={isVisible} orientation="vertical">{img}</GlassShutter>;
+    }
+    if (project.signatureEffect === 'ink') {
+      return <InkReveal revealed={isVisible} delay={120} style={{ width: '100%', height: '100%' }}>{img}</InkReveal>;
+    }
+    return img;
+  };
+
+  const effectLabel = (sig) => {
+    if (sig === 'paper-burn') return 'Paper Burn';
+    if (sig === 'shutter') return 'Glass Shutter';
+    if (sig === 'portal') return 'Portal Zoom';
+    if (sig === 'ink') return 'Ink Reveal';
+    return 'Curtain';
+  };
+
   const renderProjectCard = (project, idx, inCarousel = false) => {
     const inView = !inCarousel || (idx >= activeIndex && idx < activeIndex + perView);
     const catalogIndex = PROJECTS_DATA.findIndex((p) => p.id === project.id);
     const displayNum = String(catalogIndex >= 0 ? catalogIndex + 1 : idx + 1).padStart(2, '0');
-    const isFeaturedGrid = !inCarousel && idx === 0 && filteredProjects.length >= 3;
+    const spanClass = !inCarousel ? (filter === 'all' ? project.gridSpan || 'span-6' : 'span-6') : '';
 
     return (
       <div
         key={`${filter}-${project.id}`}
-        className={`${inCarousel ? `fx-carousel-slide ${inView ? 'is-in-view' : ''}` : `fx-grid-item ${isFeaturedGrid ? 'is-featured' : ''}`} fx-card-enter`}
+        className={`${inCarousel ? `fx-carousel-slide ${inView ? 'is-in-view' : ''}` : `exhibit-card-wrap ${spanClass}`} fx-card-enter`}
         style={{ '--card-idx': idx % 6 }}
       >
-        <SpotlightCard
-          as="article"
-          className="project-card"
-          maxTilt={4.2}
-          velocityBoost={1.1}
-        >
-          <div className="project-card-accent-bar" aria-hidden="true" />
-          <div className="project-thumb">
-            {/* #10 Curtain + #12 Skeleton Handoff using crisp local dark atelier SVGs */}
-            <SkeletonImage
-              src={project.image}
-              alt={project.title}
-              curtain
-              revealed={isVisible}
-            />
-            <div className="project-thumb-overlay" aria-hidden="true" />
+        <SpotlightCard as="article" className="project-card" maxTilt={4.0} velocityBoost={1.2}>
+          <PondRippleSurface className="project-card-inner-flex" style={{ height: '100%' }}>
+            <div className="project-thumb">
+              {renderThumbWithSignatureEffect(project)}
+              <div className="project-thumb-overlay" aria-hidden="true" />
 
-            {/* Large editorial exhibition number */}
-            <span className="project-card-num" aria-hidden="true">{displayNum}</span>
+              <span className="project-card-num" aria-hidden="true">{displayNum}</span>
 
-            {project.id === 'crm-system' && (
-              <span className="project-live-pill">
-                <span className="project-live-dot" aria-hidden="true" />
-                LIVE NOW
+              <span className="exhibit-effect-badge liquid-glass-chip" aria-hidden="true">
+                {effectLabel(project.signatureEffect)}
               </span>
-            )}
 
-            {project.monogram && (
-              <span className="project-logo-badge" aria-hidden="true">
-                {project.monogram}
-              </span>
-            )}
+              {project.monogram && (
+                <span className="project-logo-badge liquid-glass-chip" aria-hidden="true">
+                  {project.monogram}
+                </span>
+              )}
 
-            <button
-              type="button"
-              className="project-arrow-btn"
-              onClick={(e) => openModal(project, e)}
-              aria-label={`Open case study for ${project.title}`}
-            >
-              ↗
-            </button>
-          </div>
-
-          <div className="project-body">
-            <h3 className="project-title">{project.title}</h3>
-            <p className="project-desc">{project.description}</p>
-            <div className="tech-tag-row">
-              {project.tech.map((t) => (
-                <span key={t} className="tech-tag">{t}</span>
-              ))}
-            </div>
-            <div className="project-card-actions">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-dark btn-sm"
-                style={{ flex: 1 }}
-              >
-                GitHub
-              </a>
               <button
                 type="button"
-                className="btn btn-dark btn-sm"
+                className="project-arrow-btn"
                 onClick={(e) => openModal(project, e)}
-                style={{ flex: 1 }}
+                aria-label={`Inspect ${project.title}`}
               >
-                Case Study
+                ↗
               </button>
-              <LiquidHeart
-                storageKey={`puja_liked_${project.id}`}
-                label={`Appreciate ${project.title}`}
-                activeLabel={`Appreciated ${project.title}`}
-                compact
-              />
             </div>
-          </div>
+
+            <div className="project-body">
+              <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.68rem', letterSpacing: '1.6px', textTransform: 'uppercase', color: 'var(--mono-smoke)', marginBottom: '0.45rem' }}>
+                {project.categoryLabel}
+              </div>
+
+              <h3 className="project-title">{project.title}</h3>
+
+              {project.repoStatus === 'pending' && (
+                <span className="exhibit-pending-pill">
+                  Conceptual Preview · Repo Pending
+                </span>
+              )}
+
+              <p className="project-desc">{project.description}</p>
+
+              {project.tech.length > 0 && (
+                <div className="tech-tag-row">
+                  {project.tech.map((t) => (
+                    <span key={t} className="tech-tag">{t}</span>
+                  ))}
+                </div>
+              )}
+
+              <div className="project-card-actions">
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-dark btn-sm"
+                    style={{ flex: 1 }}
+                  >
+                    GitHub
+                  </a>
+                ) : (
+                  <span
+                    className="btn btn-outline-dark btn-sm"
+                    style={{ flex: 1, opacity: 0.45, cursor: 'default' }}
+                    aria-disabled="true"
+                  >
+                    Pending Repo
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-dark btn-sm"
+                  onClick={(e) => openModal(project, e)}
+                  style={{ flex: 1 }}
+                >
+                  {project.signatureEffect === 'portal' ? 'Open Portal' : 'Case Study'}
+                </button>
+                <LiquidHeart
+                  storageKey={`puja_liked_${project.id}`}
+                  label={`Appreciate ${project.title}`}
+                  activeLabel={`Appreciated ${project.title}`}
+                  compact
+                />
+              </div>
+            </div>
+          </PondRippleSurface>
         </SpotlightCard>
       </div>
     );
@@ -428,15 +463,18 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
   return (
     <>
       <section className="projects" id="projects" ref={sectionRef}>
+        <FlashlightLayer text="EXHIBITION · 01–07 · SELECTED WORKS" />
         <AmbientShapes variant="projects" />
 
         <div className="container">
           <div className={`project-header-flex reveal ${isVisible ? 'active is-visible' : ''}`}>
             <div>
-              <SectionIndicator index="01" label="Selected Exhibition ✦" />
-              <ShrinkingHeadline as="h2" className="section-title">
-                FEATURED <span className="font-serif">PROJECTS</span>
-              </ShrinkingHeadline>
+              <SectionIndicator index="01" label="Interactive Exhibition" />
+              <InkReveal revealed={isVisible}>
+                <ShrinkingHeadline as="h2" className="section-title">
+                  PROJECT <span className="font-serif">EXHIBITION</span>
+                </ShrinkingHeadline>
+              </InkReveal>
             </div>
             <MagneticButton
               as="a"
@@ -445,19 +483,13 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
               strength={0.2}
               maxOffset={6}
             >
-              <span>Explore Blueprint</span>
+              <span>Skill Diagram</span>
               <span className="fx-btn-arrow" aria-hidden="true">→</span>
             </MagneticButton>
           </div>
 
           <div className={`project-controls-bar reveal ${isVisible ? 'active is-visible' : ''}`}>
-            {/* #13 Tab Pill Glide */}
-            <div
-              className="fx-filter-tabs"
-              role="tablist"
-              aria-label="Filter projects by category"
-              ref={tabsRef}
-            >
+            <div className="fx-filter-tabs" role="tablist" aria-label="Filter projects" ref={tabsRef}>
               <span
                 className="fx-tab-pill-glider"
                 aria-hidden="true"
@@ -484,7 +516,6 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
             </div>
 
             <div className="project-tools-right">
-              {/* #11 Search Expand */}
               <div className={`fx-search-expand ${searchOpen || searchQuery ? 'is-expanded' : ''}`}>
                 <button
                   type="button"
@@ -503,8 +534,8 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                   autoComplete="off"
                   className="fx-search-input"
                   value={searchQuery}
-                  placeholder="Search stack or title..."
-                  aria-label="Search projects by title, description, or technology"
+                  placeholder="Search stack or project..."
+                  aria-label="Search projects"
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
                     resetCarouselToStart();
@@ -527,7 +558,6 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                 )}
               </div>
 
-              {/* #14 Toggle Squash */}
               <ToggleSquash
                 options={VIEW_OPTIONS}
                 value={viewMode}
@@ -542,9 +572,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
 
           {filteredProjects.length === 0 ? (
             <div className="fx-empty-projects" role="status">
-              <p style={{ marginBottom: '1rem', fontSize: '1rem' }}>
-                No projects match &ldquo;{searchQuery}&rdquo; in this category.
-              </p>
+              <p style={{ marginBottom: '1rem' }}>No projects match &ldquo;{searchQuery}&rdquo;.</p>
               <button
                 type="button"
                 className="btn btn-outline-dark btn-sm"
@@ -557,7 +585,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                 Reset Filters
               </button>
             </div>
-          ) : viewMode === 'showcase' ? (
+          ) : viewMode === 'carousel' ? (
             <div className="fx-carousel-shell">
               <div
                 ref={viewportRef}
@@ -565,7 +593,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                 tabIndex={0}
                 role="region"
                 aria-roledescription="carousel"
-                aria-label="Featured projects exhibition"
+                aria-label="Featured projects carousel"
                 onKeyDown={handleCarouselKeyDown}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
@@ -586,10 +614,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                     {String(visibleStart).padStart(2, '0')}–{String(visibleEnd).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
                   </span>
                   <div className="fx-carousel-progress" aria-hidden="true">
-                    <span
-                      className="fx-carousel-progress-fill"
-                      style={{ transform: `scaleX(${Math.max(0.18, progressRatio)})` }}
-                    />
+                    <span className="fx-carousel-progress-fill" style={{ transform: `scaleX(${Math.max(0.18, progressRatio)})` }} />
                   </div>
                   {maxIndex > 0 && (
                     <div className="fx-carousel-dots" role="group" aria-label="Slide positions">
@@ -600,7 +625,6 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                           className={`fx-carousel-dot ${idx === activeIndex ? 'is-active' : ''}`}
                           onClick={() => goToIndex(idx)}
                           aria-label={`Show projects starting at position ${idx + 1}`}
-                          aria-current={idx === activeIndex ? 'true' : undefined}
                         />
                       ))}
                     </div>
@@ -608,40 +632,27 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
                 </div>
 
                 <div className="fx-carousel-arrows">
-                  <MagneticButton
-                    type="button"
-                    className="fx-nav-circle-btn"
-                    onClick={() => goToIndex(activeIndex - 1)}
-                    disabled={activeIndex === 0}
-                    aria-label="Previous projects"
-                    strength={0.22}
-                    maxOffset={5}
-                  >
+                  <MagneticButton type="button" className="fx-nav-circle-btn liquid-glass-chip" onClick={() => goToIndex(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous projects" strength={0.22} maxOffset={5}>
                     <i className="fas fa-arrow-left" aria-hidden="true" />
                   </MagneticButton>
-                  <MagneticButton
-                    type="button"
-                    className="fx-nav-circle-btn"
-                    onClick={() => goToIndex(activeIndex + 1)}
-                    disabled={activeIndex >= maxIndex}
-                    aria-label="Next projects"
-                    strength={0.22}
-                    maxOffset={5}
-                  >
+                  <MagneticButton type="button" className="fx-nav-circle-btn liquid-glass-chip" onClick={() => goToIndex(activeIndex + 1)} disabled={activeIndex >= maxIndex} aria-label="Next projects" strength={0.22} maxOffset={5}>
                     <i className="fas fa-arrow-right" aria-hidden="true" />
                   </MagneticButton>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="projects-grid">
+            <div className="exhibit-grid">
               {filteredProjects.map((project, idx) => renderProjectCard(project, idx, false))}
             </div>
           )}
         </div>
       </section>
 
-      {/* #15 Origin-Aware 5-Tab Interactive Case-Study Explorer Modal */}
+      {/* 9. PORTAL ZOOM expanding aperture overlay */}
+      <PortalZoomOverlay portalState={portalState} />
+
+      {/* #15 Origin-Aware Case-Study Explorer Modal */}
       <div
         className={`fx-modal-backdrop ${selectedProject ? 'is-open' : ''}`}
         id="project-modal"
@@ -656,13 +667,7 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
           style={{ '--modal-ox': modalOrigin.x, '--modal-oy': modalOrigin.y }}
           onClick={(e) => e.stopPropagation()}
         >
-          <button
-            ref={modalCloseRef}
-            type="button"
-            className="fx-modal-close"
-            onClick={closeModal}
-            aria-label="Close case study"
-          >
+          <button ref={modalCloseRef} type="button" className="fx-modal-close" onClick={closeModal} aria-label="Close case study">
             <i className="fas fa-times" aria-hidden="true"></i>
           </button>
 
@@ -671,233 +676,164 @@ const Projects = ({ externalProject, onClearExternalProject }) => {
               key={`${selectedProject.id}-${modalAnimKey}`}
               className={`fx-modal-slide-body ${slideDir === 'next' ? 'is-slide-next' : slideDir === 'prev' ? 'is-slide-prev' : ''}`}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', paddingRight: '3rem' }}>
-                {selectedProject.monogram && (
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: '0.28rem 0.65rem',
-                      borderRadius: '8px',
-                      background: 'var(--atelier-cloud)',
-                      color: 'var(--atelier-black)',
-                      fontFamily: 'var(--font-code)',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      letterSpacing: '1px'
-                    }}
-                  >
-                    {selectedProject.monogram}
-                  </span>
-                )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.45rem', paddingRight: '3rem' }}>
+                <span style={{ display: 'inline-flex', padding: '0.25rem 0.65rem', borderRadius: '8px', background: 'var(--mono-paper)', color: 'var(--mono-obsidian)', fontFamily: 'var(--font-code)', fontSize: '0.72rem', fontWeight: 700 }}>
+                  {selectedProject.monogram}
+                </span>
                 <h3 id="project-modal-title" className="modal-title" style={{ marginBottom: 0, fontSize: '1.9rem' }}>
                   {selectedProject.title}
                 </h3>
               </div>
 
-              {/* #12 Skeleton Handoff for real GitHub metadata */}
               <div className="fx-gh-meta-row" aria-live="polite" style={{ marginBottom: '1rem' }}>
+                <span className="fx-gh-pill">{selectedProject.categoryLabel}</span>
+                {selectedProject.isConceptualPreview && (
+                  <span className="fx-gh-pill">Conceptual Preview Artwork</span>
+                )}
                 {ghState.status === 'loading' && (
                   <>
-                    <span className="fx-gh-skeleton-pill" aria-hidden="true" />
                     <span className="fx-gh-skeleton-pill" aria-hidden="true" />
                     <span className="fx-gh-skeleton-pill" aria-hidden="true" />
                   </>
                 )}
                 {ghState.status === 'ready' && ghState.data && (
                   <>
-                    {ghState.data.language && (
-                      <span className="fx-gh-pill">
-                        <i className="fas fa-code" aria-hidden="true" />
-                        {ghState.data.language}
-                      </span>
-                    )}
-                    {ghState.data.stars !== null && (
-                      <span className="fx-gh-pill">
-                        <i className="far fa-star" aria-hidden="true" />
-                        {ghState.data.stars} {ghState.data.stars === 1 ? 'Star' : 'Stars'}
-                      </span>
-                    )}
-                    {ghState.data.updatedAt && (
-                      <span className="fx-gh-pill">
-                        <i className="far fa-clock" aria-hidden="true" />
-                        Updated {ghState.data.updatedAt}
-                      </span>
-                    )}
+                    {ghState.data.language && <span className="fx-gh-pill">{ghState.data.language}</span>}
+                    {ghState.data.stars !== null && <span className="fx-gh-pill">{ghState.data.stars} Stars</span>}
+                    {ghState.data.updatedAt && <span className="fx-gh-pill">Updated {ghState.data.updatedAt}</span>}
                   </>
                 )}
               </div>
 
-              {/* 5-Tab Case-Study Explorer Navigation */}
-              <div className="cs-tabs" role="tablist" aria-label="Case study sections">
-                {CASE_STUDY_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={studyTab === tab.id}
-                    className={`cs-tab-btn ${studyTab === tab.id ? 'is-active' : ''}`}
-                    onClick={() => setStudyTab(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Tab Content Panels */}
-              {studyTab === 'overview' && (
-                <div className="cs-panel" role="tabpanel">
-                  <div className="modal-image" style={{ padding: 0, overflow: 'hidden', height: '240px', marginBottom: '1.25rem' }}>
-                    <SkeletonImage src={selectedProject.image} alt={selectedProject.title} eager />
-                  </div>
-                  <p style={{ color: 'var(--atelier-cloud)', fontSize: '1rem', marginBottom: '1.25rem' }}>
-                    {selectedProject.description}
+              {selectedProject.repoStatus === 'pending' ? (
+                <div className="cs-card" style={{ marginBottom: '1.25rem' }}>
+                  <span className="cs-card-label">Repository Verification Pending</span>
+                  <p style={{ margin: 0, color: 'var(--mono-silver)', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                    During this redesign session, live access to <code style={{ color: 'var(--mono-paper)' }}>github.com/puja0129</code> timed out waiting for permission, so this entry deliberately omits unverified links, technology tags, feature claims, and metrics. Provide the exact repository URL or source folder to populate the full verified Overview, Features, Technology, Architecture, and Code Highlights tabs.
                   </p>
-                  {selectedProject.caseStudy && (
-                    <div className="cs-grid-two">
-                      <div className="cs-card">
-                        <span className="cs-card-label">Problem</span>
-                        <p style={{ margin: 0, color: 'var(--atelier-bidwell)', fontSize: '0.92rem' }}>
-                          {selectedProject.caseStudy.problem}
-                        </p>
+                </div>
+              ) : (
+                <>
+                  <div className="cs-tabs" role="tablist" aria-label="Case study sections">
+                    {CASE_STUDY_TABS.map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={studyTab === tab.id}
+                        className={`cs-tab-btn ${studyTab === tab.id ? 'is-active' : ''}`}
+                        onClick={() => setStudyTab(tab.id)}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {studyTab === 'overview' && (
+                    <div className="cs-panel" role="tabpanel">
+                      <div className="modal-image" style={{ padding: 0, overflow: 'hidden', height: '240px', marginBottom: '1.25rem' }}>
+                        <SkeletonImage src={selectedProject.image} alt={`${selectedProject.title} conceptual preview`} eager />
                       </div>
+                      <p style={{ color: 'var(--mono-paper)', fontSize: '1rem', marginBottom: '1.25rem' }}>{selectedProject.description}</p>
+                      {selectedProject.caseStudy && (
+                        <div className="cs-grid-two">
+                          <div className="cs-card">
+                            <span className="cs-card-label">Problem</span>
+                            <p style={{ margin: 0, color: 'var(--mono-silver)', fontSize: '0.9rem' }}>{selectedProject.caseStudy.problem}</p>
+                          </div>
+                          <div className="cs-card">
+                            <span className="cs-card-label">My Contribution</span>
+                            <p style={{ margin: 0, color: 'var(--mono-silver)', fontSize: '0.9rem' }}>{selectedProject.caseStudy.contribution}</p>
+                          </div>
+                          <div className="cs-card">
+                            <span className="cs-card-label">Implementation Decisions</span>
+                            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--mono-silver)', fontSize: '0.88rem' }}>
+                              {selectedProject.caseStudy.decisions.map((d, i) => <li key={i} style={{ marginBottom: '0.3rem' }}>{d}</li>)}
+                            </ul>
+                          </div>
+                          <div className="cs-card">
+                            <span className="cs-card-label">Technical Challenges</span>
+                            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--mono-silver)', fontSize: '0.88rem' }}>
+                              {selectedProject.caseStudy.challenges.map((c, i) => <li key={i} style={{ marginBottom: '0.3rem' }}>{c}</li>)}
+                            </ul>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {studyTab === 'features' && (
+                    <div className="cs-panel" role="tabpanel">
                       <div className="cs-card">
-                        <span className="cs-card-label">My Contribution</span>
-                        <p style={{ margin: 0, color: 'var(--atelier-bidwell)', fontSize: '0.92rem' }}>
-                          {selectedProject.caseStudy.contribution}
-                        </p>
-                      </div>
-                      <div className="cs-card">
-                        <span className="cs-card-label">Implementation Decisions</span>
-                        <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--atelier-bidwell)', fontSize: '0.88rem' }}>
-                          {selectedProject.caseStudy.decisions.map((d, i) => (
-                            <li key={i} style={{ marginBottom: '0.3rem' }}>{d}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="cs-card">
-                        <span className="cs-card-label">Technical Challenges</span>
-                        <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--atelier-bidwell)', fontSize: '0.88rem' }}>
-                          {selectedProject.caseStudy.challenges.map((c, i) => (
-                            <li key={i} style={{ marginBottom: '0.3rem' }}>{c}</li>
-                          ))}
+                        <span className="cs-card-label">Documented Functionality</span>
+                        <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.25rem', color: 'var(--mono-paper)', fontSize: '0.96rem', lineHeight: 1.85 }}>
+                          {selectedProject.features.map((f, i) => <li key={i} style={{ marginBottom: '0.45rem' }}>{f}</li>)}
                         </ul>
                       </div>
                     </div>
                   )}
-                </div>
-              )}
 
-              {studyTab === 'features' && (
-                <div className="cs-panel" role="tabpanel">
-                  <div className="cs-card">
-                    <span className="cs-card-label">Implemented Functionality</span>
-                    <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.25rem', color: 'var(--atelier-cloud)', fontSize: '0.96rem', lineHeight: 1.85 }}>
-                      {selectedProject.features.map((feature, idx) => (
-                        <li key={idx} style={{ marginBottom: '0.45rem' }}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-
-              {studyTab === 'technology' && (
-                <div className="cs-panel" role="tabpanel">
-                  <div className="cs-card">
-                    <span className="cs-card-label">Verified Technology Stack</span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.75rem' }}>
-                      {selectedProject.tech.map((t) => (
-                        <span key={t} className="tech-tag" style={{ fontSize: '0.82rem', padding: '0.45rem 1rem' }}>
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <p style={{ marginTop: '1.25rem', marginBottom: 0, color: 'var(--atelier-bidwell)', fontSize: '0.9rem' }}>
-                      Repository source:{' '}
-                      <a
-                        href={selectedProject.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="fx-drawn-link"
-                        style={{ color: 'var(--atelier-cloud)', fontFamily: 'var(--font-code)', fontSize: '0.82rem' }}
-                      >
-                        {selectedProject.repoSlug}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {studyTab === 'architecture' && selectedProject.caseStudy?.architecture && (
-                <div className="cs-panel" role="tabpanel">
-                  <p style={{ color: 'var(--atelier-bidwell)', marginBottom: '1rem', fontSize: '0.95rem' }}>
-                    {selectedProject.caseStudy.architecture.summary}
-                  </p>
-                  <div className="cs-arch-stack">
-                    {selectedProject.caseStudy.architecture.layers.map((layer, idx) => (
-                      <div key={layer.label} className="cs-arch-layer">
-                        <strong>0{idx + 1} · {layer.label}</strong>
-                        <span>{layer.detail}</span>
+                  {studyTab === 'technology' && (
+                    <div className="cs-panel" role="tabpanel">
+                      <div className="cs-card">
+                        <span className="cs-card-label">Technology Stack</span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.75rem' }}>
+                          {selectedProject.tech.map((t) => (
+                            <span key={t} className="tech-tag" style={{ fontSize: '0.82rem', padding: '0.45rem 1rem' }}>{t}</span>
+                          ))}
+                        </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {studyTab === 'code' && selectedProject.caseStudy?.codeHighlight && (
-                <div className="cs-panel" role="tabpanel">
-                  <p style={{ color: 'var(--atelier-shady)', fontSize: '0.84rem', marginBottom: '0.85rem', fontFamily: 'var(--font-code)' }}>
-                    {selectedProject.caseStudy.codeHighlight.note}
-                  </p>
-                  <div className="cs-code-box">
-                    <div className="cs-code-header">
-                      <span>{selectedProject.caseStudy.codeHighlight.title} ({selectedProject.caseStudy.codeHighlight.language})</span>
-                      <CopyButton
-                        text={selectedProject.caseStudy.codeHighlight.snippet}
-                        label="Copy"
-                        copiedLabel="Copied"
-                      />
                     </div>
-                    <pre className="cs-code-pre"><code>{selectedProject.caseStudy.codeHighlight.snippet}</code></pre>
-                  </div>
-                </div>
+                  )}
+
+                  {studyTab === 'architecture' && selectedProject.caseStudy?.architecture && (
+                    <div className="cs-panel" role="tabpanel">
+                      <p style={{ color: 'var(--mono-silver)', marginBottom: '1rem', fontSize: '0.95rem' }}>{selectedProject.caseStudy.architecture.summary}</p>
+                      <div className="cs-arch-stack">
+                        {selectedProject.caseStudy.architecture.layers.map((layer, idx) => (
+                          <div key={layer.label} className="cs-arch-layer">
+                            <strong>0{idx + 1} · {layer.label}</strong>
+                            <span>{layer.detail}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {studyTab === 'code' && selectedProject.caseStudy?.codeHighlight && (
+                    <div className="cs-panel" role="tabpanel">
+                      <p style={{ color: 'var(--mono-smoke)', fontSize: '0.82rem', marginBottom: '0.85rem', fontFamily: 'var(--font-code)' }}>
+                        {selectedProject.caseStudy.codeHighlight.note}
+                      </p>
+                      <div className="cs-code-box">
+                        <div className="cs-code-header">
+                          <span>{selectedProject.caseStudy.codeHighlight.title} ({selectedProject.caseStudy.codeHighlight.language})</span>
+                          <CopyButton text={selectedProject.caseStudy.codeHighlight.snippet} label="Copy" copiedLabel="Copied" />
+                        </div>
+                        <pre className="cs-code-pre"><code>{selectedProject.caseStudy.codeHighlight.snippet}</code></pre>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
 
               <div className="fx-modal-nav-row">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <a
-                    href={selectedProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-dark btn-sm"
-                  >
-                    <span>View GitHub Repository</span>
-                    <span className="fx-btn-arrow" aria-hidden="true">→</span>
-                  </a>
-                  <LiquidHeart
-                    storageKey={`puja_liked_${selectedProject.id}`}
-                    label="Appreciate"
-                    activeLabel="Appreciated"
-                  />
+                  {selectedProject.github && (
+                    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm">
+                      <span>View GitHub Repository</span>
+                      <span className="fx-btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  <LiquidHeart storageKey={`puja_liked_${selectedProject.id}`} label="Appreciate" activeLabel="Appreciated" />
                 </div>
 
                 {filteredProjects.length > 1 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <button
-                      type="button"
-                      className="fx-nav-circle-btn"
-                      onClick={() => stepModalProject(-1)}
-                      aria-label="Previous project case study"
-                    >
+                    <button type="button" className="fx-nav-circle-btn" onClick={() => stepModalProject(-1)} aria-label="Previous project">
                       <i className="fas fa-arrow-left" aria-hidden="true" />
                     </button>
-                    <button
-                      type="button"
-                      className="fx-nav-circle-btn"
-                      onClick={() => stepModalProject(1)}
-                      aria-label="Next project case study"
-                    >
+                    <button type="button" className="fx-nav-circle-btn" onClick={() => stepModalProject(1)} aria-label="Next project">
                       <i className="fas fa-arrow-right" aria-hidden="true" />
                     </button>
                   </div>
